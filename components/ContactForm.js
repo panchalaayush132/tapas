@@ -1,7 +1,24 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export default function ContactForm() {
   const [state, setState] = useState({ loading: false, ok: null, message: '' })
+  const [selectedTier, setSelectedTier] = useState('Service tier (choose)')
+
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash
+      if (hash.startsWith('#contact-')) {
+        const tierName = hash.replace('#contact-', '')
+        if (tierName === 'informative') setSelectedTier('Informative')
+        else if (tierName === 'dynamic') setSelectedTier('Dynamic')
+        else if (tierName === 'ecommerce') setSelectedTier('E-commerce')
+        else if (tierName === 'ott') setSelectedTier('OTT')
+      }
+    }
+    window.addEventListener('hashchange', handleHash)
+    handleHash() // run on mount in case they loaded with hash
+    return () => window.removeEventListener('hashchange', handleHash)
+  }, [])
   
   async function submit(e) {
     e.preventDefault()
@@ -18,6 +35,7 @@ export default function ContactForm() {
       if (res.ok) {
         setState({ loading: false, ok: true, message: 'Thanks — we received your message.' })
         e.target.reset()
+        setSelectedTier('Service tier (choose)') // reset select value
       } else {
         setState({ loading: false, ok: false, message: data?.error || 'Submission failed' })
       }
@@ -73,6 +91,8 @@ export default function ContactForm() {
         <label className="block text-[11px] font-bold text-muted uppercase tracking-wider mb-2">Service Tier interest</label>
         <select 
           name="tier" 
+          value={selectedTier}
+          onChange={(e) => setSelectedTier(e.target.value)}
           className="input-cyber w-full bg-darkBg text-textColor appearance-none cursor-pointer"
           style={{ backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239aa4b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 16px center', backgroundSize: '16px' }}
         >

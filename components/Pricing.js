@@ -55,7 +55,7 @@ export default function Pricing() {
   ]
 
   return (
-    <section id="pricing" className="py-20 relative overflow-hidden bg-white/[0.01]">
+    <section id="pricing" className="py-20 relative overflow-hidden bg-white/[0.01] scroll-mt-20">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[30vw] bg-accent/5 rounded-full filter blur-[120px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 relative z-10">
@@ -112,7 +112,12 @@ export default function Pricing() {
               </div>
 
               <a 
-                href="#contact" 
+                href={
+                  t.name === 'Informative' ? '#contact-informative' :
+                  t.name === 'Dynamic' ? '#contact-dynamic' :
+                  t.name === 'E-commerce' ? '#contact-ecommerce' :
+                  '#contact-ott'
+                } 
                 className={`w-full py-3 rounded-xl text-xs font-bold text-center transition-all duration-300 block ${
                   t.popular 
                     ? 'btn-premium' 

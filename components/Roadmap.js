@@ -27,7 +27,7 @@ export default function Roadmap() {
   ]
 
   return (
-    <section id="roadmap" className="py-20 relative overflow-hidden">
+    <section id="roadmap" className="py-20 relative overflow-hidden scroll-mt-20">
       {/* Glow highlight */}
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-accent/5 rounded-full filter blur-[100px] pointer-events-none" />
 
