@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import Head from 'next/head'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 
@@ -51,6 +52,62 @@ export default function Home() {
 
   return (
     <div className="bg-darkBg text-textColor min-h-screen selection:bg-accent/30 selection:text-white">
+      <Head>
+        <title>Tapas Devlabs — Premium Web Builders & Software Architects</title>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ProfessionalService",
+              "name": "Tapas Devlabs",
+              "image": "https://tapas-devlabs.com/logo.svg",
+              "@id": "https://tapas-devlabs.com/#organization",
+              "url": "https://tapas-devlabs.com",
+              "telephone": "+917990386496",
+              "email": "tapasdevlabs@gmail.com",
+              "priceRange": "₹19999 - ₹199999",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Ahmedabad",
+                "addressRegion": "Gujarat",
+                "addressCountry": "IN"
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 23.0225,
+                "longitude": 72.5714
+              },
+              "sameAs": [
+                "https://github.com/panchalaayush132/tapas"
+              ],
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Custom Web Applications Development"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Headless E-commerce Solutions"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "OTT Streaming Media Platforms"
+                  }
+                }
+              ]
+            })
+          }}
+        />
+      </Head>
       <Header />
       
       <main>
