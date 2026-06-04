@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -27,9 +28,9 @@ export default function Header() {
 
       <div className="max-w-6xl mx-auto px-4 flex items-center justify-between">
         <div className="brand flex items-center">
-          <a href="/" className="transition-transform duration-200 hover:scale-[1.02]">
+          <Link href="/" className="transition-transform duration-200 hover:scale-[1.02]">
             <img src="/logo.svg" alt="Tapas Devlabs" className="h-7 w-auto md:h-8" />
-          </a>
+          </Link>
         </div>
 
         {/* Mobile menu toggle */}
@@ -47,21 +48,21 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-8">
-          <a href="#services" className="text-sm font-medium text-muted hover:text-white transition-colors duration-200 relative group">
+          <Link href="/#services" className="text-sm font-medium text-muted hover:text-white transition-colors duration-200 relative group">
             Services
             <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent transition-all duration-200 group-hover:w-full" />
-          </a>
-          <a href="#pricing" className="text-sm font-medium text-muted hover:text-white transition-colors duration-200 relative group">
+          </Link>
+          <Link href="/#pricing" className="text-sm font-medium text-muted hover:text-white transition-colors duration-200 relative group">
             Pricing
             <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent transition-all duration-200 group-hover:w-full" />
-          </a>
-          <a href="#roadmap" className="text-sm font-medium text-muted hover:text-white transition-colors duration-200 relative group">
+          </Link>
+          <Link href="/#roadmap" className="text-sm font-medium text-muted hover:text-white transition-colors duration-200 relative group">
             Roadmap
             <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent transition-all duration-200 group-hover:w-full" />
-          </a>
-          <a href="/contact" className="btn-premium px-5 py-2 rounded-lg text-sm transition-all duration-300">
+          </Link>
+          <Link href="/contact" className="btn-premium px-5 py-2 rounded-lg text-sm transition-all duration-300">
             Contact
-          </a>
+          </Link>
         </nav>
       </div>
 
@@ -70,34 +71,34 @@ export default function Header() {
         open ? 'transform scale-y-100 opacity-100' : 'transform scale-y-0 opacity-0 pointer-events-none'
       }`}>
         <nav className="glass-card bg-darkBg/95 border border-white/10 rounded-2xl p-6 flex flex-col space-y-4 shadow-2xl">
-          <a 
-            href="#services" 
+          <Link 
+            href="/#services" 
             onClick={() => setOpen(false)}
             className="text-base font-semibold text-muted hover:text-white py-2 border-b border-white/5 transition-colors"
           >
             Services
-          </a>
-          <a 
-            href="#pricing" 
+          </Link>
+          <Link 
+            href="/#pricing" 
             onClick={() => setOpen(false)}
             className="text-base font-semibold text-muted hover:text-white py-2 border-b border-white/5 transition-colors"
           >
             Pricing
-          </a>
-          <a 
-            href="#roadmap" 
+          </Link>
+          <Link 
+            href="/#roadmap" 
             onClick={() => setOpen(false)}
             className="text-base font-semibold text-muted hover:text-white py-2 border-b border-white/5 transition-colors"
           >
             Roadmap
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/contact" 
             onClick={() => setOpen(false)}
             className="btn-premium py-3 rounded-xl text-center font-bold text-sm"
           >
             Contact
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
