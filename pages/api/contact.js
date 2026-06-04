@@ -1,0 +1,76 @@
+import fs from 'fs'
+import path from 'path'
+import { promisify } from 'util'
+import nodemailer from 'nodemailer'
+
+const writeFile = promisify(fs.writeFile)
+const readFile = promisify(fs.readFile)
+
+async function saveLead(lead) {
+    const dataDir = path.join(process.cwd(), 'data')
+    const file = path.join(dataDir, 'leads.json')
+    if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true })
+    let arr = []
+    try {
+        const raw = await readFile(file, 'utf8')
+        arr = JSON.parse(raw || '[]')
+    } catch (e) { arr = [] }
+    arr.push({ ...lead, receivedAt: new Date().toISOString() })
+    await writeFile(file, JSON.stringify(arr, null, 2), 'utf8')
+}
+
+async function sendEmail(lead) {
+    const host = process.env.SMTP_HOST
+    if (!host) return
+    const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port: process.env.SMTP_PORT || 587,
+        secure: false,
+        auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+    })
+    const admin = process.env.ADMIN_EMAIL || 'tapasdevlabs@gmail.com'
+    const html = `<p>New lead from website:</p>
+  <ul>
+    <li><strong>Name:</strong> ${lead.name}</li>
+    <li><strong>Email:</strong> ${lead.email}</li>
+    <li><strong>Phone:</strong> ${lead.phone}</li>
+    <li><strong>Tier:</strong> ${lead.tier}</li>
+    <li><strong>Message:</strong> ${lead.message}</li>
+  </ul>`
+    await transporter.sendMail({ from: admin, to: admin, subject: 'New lead — Tapas Devlabs', html })
+}
+
+export default async function handler(req, res) {
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+    try {
+        const body = req.body
+        if (!body || !body.name || !body.email) return res.status(400).json({ error: 'Missing required fields' })
+        const lead = {
+            name: String(body.name).slice(0, 200),
+            email: String(body.email).slice(0, 200),
+            phone: String(body.phone || '').slice(0, 50),
+            company: String(body.company || '').slice(0, 200),
+            tier: String(body.tier || ''),
+            message: String(body.message || '').slice(0, 2000)
+        }
+        await saveLead(lead)
+        // try send email if SMTP configured
+        try { await sendEmail(lead) } catch (e) { /* non-fatal */ }
+        // try send webhook notification if webhook URL configured
+        if (process.env.LEAD_WEBHOOK_URL) {
+            try {
+                await fetch(process.env.LEAD_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        content: `🔔 **New Lead Received on Tapas Devlabs!**\n\n👤 **Name:** ${lead.name}\n✉️ **Email:** ${lead.email}\n📞 **Phone:** ${lead.phone || 'N/A'}\n🏢 **Company:** ${lead.company || 'N/A'}\n🏷️ **Tier:** ${lead.tier}\n💬 **Message:** ${lead.message}`
+                    })
+                })
+            } catch (e) { /* non-fatal */ }
+        }
+        return res.status(200).json({ ok: true })
+    } catch (err) {
+        console.error(err)
+        return res.status(500).json({ error: 'Server error' })
+    }
+}

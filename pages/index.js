@@ -1,0 +1,97 @@
+import { useEffect } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+
+import Header from '../components/Header'
+import Footer from '../components/Footer'
+import Hero from '../components/Hero'
+import Services from '../components/Services'
+import Pricing from '../components/Pricing'
+import Roadmap from '../components/Roadmap'
+import ContactForm from '../components/ContactForm'
+
+export default function Home() {
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    // Register GSAP ScrollTrigger plugin
+    gsap.registerPlugin(ScrollTrigger)
+
+    // Select all sections to animate
+    const sections = document.querySelectorAll('.animate-section')
+
+    sections.forEach((section) => {
+      gsap.fromTo(
+        section,
+        {
+          opacity: 0,
+          y: 40,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 85%', // starts when top of the element hits 85% from top of viewport
+            toggleActions: 'play none none none',
+          },
+        }
+      )
+    })
+
+    // Cleanup triggers on unmount
+    return () => {
+      ScrollTrigger.getAll().forEach((t) => t.kill())
+    }
+  }, [])
+
+  return (
+    <div className="bg-darkBg text-textColor min-h-screen selection:bg-accent/30 selection:text-white">
+      <Header />
+      
+      <main>
+        {/* Hero section */}
+        <Hero />
+
+        {/* Services Section */}
+        <div className="animate-section">
+          <Services />
+        </div>
+
+        {/* Pricing Section */}
+        <div className="animate-section">
+          <Pricing />
+        </div>
+
+        {/* Roadmap Section */}
+        <div className="animate-section">
+          <Roadmap />
+        </div>
+
+        {/* Call to Action & Contact Section */}
+        <section className="py-20 relative overflow-hidden animate-section">
+          <div className="absolute inset-0 bg-gradient-to-t from-accent/5 to-transparent pointer-events-none" />
+          
+          <div className="max-w-4xl mx-auto px-4 relative z-10">
+            <div className="text-center mb-12 flex flex-col items-center">
+              <span className="text-xs font-bold uppercase tracking-widest text-accent mb-2">Get In Touch</span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                Ready to Build Your Project?
+              </h2>
+              <p className="text-muted text-sm mt-3 max-w-md leading-relaxed">
+                No payment gateways — just tell us about your project.
+              </p>
+              <div className="h-[2px] w-12 bg-gradient-to-r from-accent to-cyanGlow mt-5" />
+            </div>
+            
+            <ContactForm />
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
