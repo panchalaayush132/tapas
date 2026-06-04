@@ -37,7 +37,8 @@ async function sendEmail(lead) {
     <li><strong>Tier:</strong> ${lead.tier}</li>
     <li><strong>Message:</strong> ${lead.message}</li>
   </ul>`
-    await transporter.sendMail({ from: admin, to: admin, subject: 'New lead — Tapas Devlabs', html })
+    const sender = process.env.SMTP_USER || admin
+    await transporter.sendMail({ from: sender, to: admin, subject: 'New lead — Tapas Devlabs', html })
 }
 
 export default async function handler(req, res) {
@@ -53,9 +54,18 @@ export default async function handler(req, res) {
             tier: String(body.tier || ''),
             message: String(body.message || '').slice(0, 2000)
         }
-        await saveLead(lead)
+        // try save locally (will fail silently on read-only serverless filesystems like Vercel)
+        try {
+            await saveLead(lead)
+        } catch (e) {
+            console.error('Local lead saving skipped (read-only filesystem):', e)
+        }
         // try send email if SMTP configured
-        try { await sendEmail(lead) } catch (e) { /* non-fatal */ }
+        try { 
+            await sendEmail(lead) 
+        } catch (e) { 
+            console.error('SMTP Email sending failed:', e)
+        }
         // try send webhook notification if webhook URL configured
         if (process.env.LEAD_WEBHOOK_URL) {
             try {
