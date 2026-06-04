@@ -171,21 +171,6 @@
   animation: pulse-glow 8s ease-in-out infinite;
 }
 
-/* Custom styles for Roadmap timeline */
-.timeline-line {
-  position: absolute;
-  left: 20px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, var(--accent) 0%, rgba(61, 227, 201, 0.3) 100%);
-}
-@media (min-width: 768px) {
-  .timeline-line {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-}
 
 /* Page transitions and routing bar indicator */
 .top-bar {

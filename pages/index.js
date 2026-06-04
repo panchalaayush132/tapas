@@ -20,21 +20,23 @@ export default function Home() {
     // Select all sections to animate
     const sections = document.querySelectorAll('.animate-section')
 
+    const isMobile = window.innerWidth < 768
+
     sections.forEach((section) => {
       gsap.fromTo(
         section,
         {
           opacity: 0,
-          y: 40,
+          y: isMobile ? 18 : 40,
         },
         {
           opacity: 1,
           y: 0,
-          duration: 0.8,
+          duration: isMobile ? 0.5 : 0.8,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 85%', // starts when top of the element hits 85% from top of viewport
+            start: isMobile ? 'top 92%' : 'top 85%', // trigger slightly sooner on mobile scroll
             toggleActions: 'play none none none',
           },
         }

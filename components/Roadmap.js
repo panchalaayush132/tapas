@@ -44,8 +44,8 @@ export default function Roadmap() {
 
         {/* Timeline body */}
         <div className="relative mt-12 pl-8 md:pl-0">
-          {/* Vertical central connector line */}
-          <div className="timeline-line" />
+          {/* Pure Tailwind Vertical Connector Line */}
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-accent via-cyanGlow to-accent/10 md:-translate-x-1/2" />
 
           {/* Timeline items list */}
           <div className="space-y-12">
@@ -54,9 +54,9 @@ export default function Roadmap() {
               return (
                 <div key={p.title} className="roadmap-item relative flex flex-col md:flex-row items-start md:items-center">
                   
-                  {/* Outer circle dot container */}
-                  <div className="absolute left-[-28px] md:left-1/2 md:-translate-x-1/2 w-6 h-6 rounded-full bg-darkBg border-2 border-accent flex items-center justify-center z-20">
-                    <span className="w-2 h-2 rounded-full bg-cyanGlow animate-pulse" />
+                  {/* Outer circle dot container - perfectly centered mathematically on mobile (left-1) and desktop */}
+                  <div className="absolute left-1.5 md:left-1/2 w-5 h-5 rounded-full bg-darkBg border-2 border-accent flex items-center justify-center z-20 md:-translate-x-1/2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyanGlow animate-pulse" />
                   </div>
 
                   {/* Left Column (Desktop) */}

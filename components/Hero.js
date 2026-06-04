@@ -18,7 +18,7 @@ export default function Hero() {
             <span>Next-Gen Web Architecture</span>
           </div>
 
-          <h1 className="hero-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight text-white mb-6">
+          <h1 className="hero-title text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight text-white mb-6">
             World-class websites.<br />
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-accent via-textColor to-cyanGlow">
               Built for growth.

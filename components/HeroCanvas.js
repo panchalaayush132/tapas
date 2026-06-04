@@ -25,9 +25,10 @@ export default function HeroCanvas() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     container.appendChild(renderer.domElement)
 
-    // Particles Grid Wave Setup
-    const numParticlesX = 55
-    const numParticlesY = 55
+    // Optimize density for mobile to keep FPS smooth and screen clean
+    const isMobileDevice = typeof window !== 'undefined' && window.innerWidth < 768
+    const numParticlesX = isMobileDevice ? 35 : 55
+    const numParticlesY = isMobileDevice ? 35 : 55
     const count = numParticlesX * numParticlesY
 
     const positions = new Float32Array(count * 3)
@@ -78,7 +79,7 @@ export default function HeroCanvas() {
     const texture = new THREE.CanvasTexture(canvasParticle)
 
     const material = new THREE.PointsMaterial({
-      size: 4.5,
+      size: isMobileDevice ? 2.8 : 4.5, // sharper and smaller on mobile screens
       vertexColors: true,
       map: texture,
       transparent: true,
@@ -148,9 +149,9 @@ export default function HeroCanvas() {
       targetX += (mouseX - targetX) * 0.05
       targetY += (mouseY - targetY) * 0.05
 
-      // Rotate scene slightly based on mouse
-      particles.rotation.y = targetX * 0.001
-      particles.rotation.x = targetY * 0.001
+      // Gentle auto-rotation over time + mouse rotation so it stays dynamic on mobile
+      particles.rotation.y = time * 0.03 + targetX * 0.0008
+      particles.rotation.x = time * 0.015 + targetY * 0.0008
 
       // Render
       renderer.render(scene, camera)

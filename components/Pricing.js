@@ -76,7 +76,7 @@ export default function Pricing() {
               key={t.name}
               className={`pricing-card relative rounded-2xl p-6 md:p-8 flex flex-col justify-between border transition-all duration-300 ${
                 t.popular 
-                  ? 'bg-gradient-to-b from-accent/10 to-transparent border-accent shadow-[0_0_30px_rgba(124,92,255,0.15)] scale-[1.03] z-10' 
+                  ? 'bg-gradient-to-b from-accent/10 to-transparent border-accent shadow-[0_0_30px_rgba(124,92,255,0.15)] md:scale-[1.03] z-10' 
                   : 'bg-darkCard/20 border-white/5 hover:border-white/15'
               }`}
             >
