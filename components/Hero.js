@@ -1,10 +1,28 @@
-import HeroCanvas from './HeroCanvas'
+import dynamic from 'next/dynamic'
+import { useState, useEffect } from 'react'
+
+const HeroCanvas = dynamic(() => import('./HeroCanvas'), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 bg-[#050508] pointer-events-none z-0" />
+})
 
 export default function Hero() {
+  const [load3D, setLoad3D] = useState(false)
+
+  useEffect(() => {
+    // Wait for idle task manager or slight timeout to initialize heavy WebGL context
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => setLoad3D(true))
+    } else {
+      const timer = setTimeout(() => setLoad3D(true), 1000)
+      return () => clearTimeout(timer)
+    }
+  }, [])
+
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
-      {/* Three.js 3D Background */}
-      <HeroCanvas />
+      {/* Three.js 3D Background (dynamically loaded) */}
+      {load3D && <HeroCanvas />}
 
       {/* Decorative Glow Elements */}
       <div className="absolute top-[20%] left-[10%] w-[30vw] h-[30vw] bg-accent/15 rounded-full filter blur-[100px] animate-glow pointer-events-none" />

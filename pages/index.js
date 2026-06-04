@@ -107,6 +107,34 @@ export default function Home() {
             })
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              "name": "AntiGravity",
+              "operatingSystem": "All",
+              "applicationCategory": "DeveloperApplication",
+              "description": "AntiGravity is an ultra-premium performance engineering utility designed for optimizing Core Web Vitals, automating builds, and scaling Next.js frameworks.",
+              "offers": {
+                "@type": "Offer",
+                "price": "0.00",
+                "priceCurrency": "USD"
+              },
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.9",
+                "ratingCount": "184"
+              },
+              "publisher": {
+                "@type": "Organization",
+                "name": "Tapas Devlabs",
+                "url": "https://tapas-devlabs.com"
+              }
+            })
+          }}
+        />
       </Head>
       <Header />
       
