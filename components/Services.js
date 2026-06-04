@@ -132,15 +132,15 @@ export default function Services() {
 
       {/* Interactive Detail Modal Drawer */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          {/* Backdrop */}
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex justify-center items-start py-10 md:py-16 px-4">
+          {/* Transparent click catcher behind card to close modal */}
           <div 
             onClick={() => setActiveModal(null)}
-            className="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity duration-300"
+            className="fixed inset-0 z-0 bg-transparent"
           />
 
           {/* Modal Container */}
-          <div className="relative glass-card border border-white/10 w-full max-w-2xl rounded-3xl p-6 md:p-10 shadow-2xl bg-darkBg/95 max-h-[90vh] overflow-y-auto animate-float" style={{ animationDuration: '4s' }}>
+          <div className="relative z-10 glass-card border border-white/10 w-full max-w-2xl rounded-3xl p-6 md:p-10 shadow-2xl bg-darkBg/95 animate-float" style={{ animationDuration: '4s' }}>
             {/* Top color accent strip */}
             <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-accent to-cyanGlow" />
 
