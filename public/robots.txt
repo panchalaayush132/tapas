@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tapas-devlabs.com/sitemap.xml
+Sitemap: https://tapasdevlabs.com/sitemap.xml

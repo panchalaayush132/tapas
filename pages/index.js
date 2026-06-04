@@ -61,9 +61,9 @@ export default function Home() {
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
               "name": "Tapas Devlabs",
-              "image": "https://tapas-devlabs.com/logo.svg",
-              "@id": "https://tapas-devlabs.com/#organization",
-              "url": "https://tapas-devlabs.com",
+              "image": "https://tapasdevlabs.com/logo.svg",
+              "@id": "https://tapasdevlabs.com/#organization",
+              "url": "https://tapasdevlabs.com",
               "telephone": "+917990386496",
               "email": "tapasdevlabs@gmail.com",
               "priceRange": "₹19999 - ₹199999",
@@ -130,7 +130,7 @@ export default function Home() {
               "publisher": {
                 "@type": "Organization",
                 "name": "Tapas Devlabs",
-                "url": "https://tapas-devlabs.com"
+                "url": "https://tapasdevlabs.com"
               }
             })
           }}

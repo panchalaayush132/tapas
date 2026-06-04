@@ -39,17 +39,17 @@ function MyApp({ Component, pageProps }) {
 
                 {/* Open Graph / Facebook Social Previews */}
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://tapas-devlabs.com/" />
+                <meta property="og:url" content="https://tapasdevlabs.com/" />
                 <meta property="og:title" content="Tapas Devlabs — Premium Web Builders" />
                 <meta property="og:description" content="We design and construct next-generation web applications, e-commerce storefronts, and subscription video portals optimized for speed, security, and growth." />
-                <meta property="og:image" content="https://tapas-devlabs.com/logo.png" />
+                <meta property="og:image" content="https://tapasdevlabs.com/logo.png" />
 
                 {/* Twitter Social Previews */}
                 <meta property="twitter:card" content="summary_large_image" />
-                <meta property="twitter:url" content="https://tapas-devlabs.com/" />
+                <meta property="twitter:url" content="https://tapasdevlabs.com/" />
                 <meta property="twitter:title" content="Tapas Devlabs — Premium Web Builders" />
                 <meta property="twitter:description" content="We design and construct next-generation web applications, e-commerce storefronts, and subscription video portals optimized for speed, security, and growth." />
-                <meta property="twitter:image" content="https://tapas-devlabs.com/logo.png" />
+                <meta property="twitter:image" content="https://tapasdevlabs.com/logo.png" />
                 
                 <link rel="icon" href="/favicon.ico" />
             </Head>
