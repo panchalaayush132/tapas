@@ -32,8 +32,9 @@ export default function Header() {
 
       <div className="max-w-6xl mx-auto px-4 flex items-center justify-between">
         <div className="brand flex items-center">
-          <Link href="/" className="transition-transform duration-200 hover:scale-[1.02]">
-            <img src="/logo.svg" alt="Tapas Devlabs" className="h-7 w-auto md:h-8" />
+          <Link href="/" className="transition-transform duration-200 hover:scale-[1.02] flex items-center space-x-2.5">
+            <img src="/logo.png" alt="Tapas Devlabs" className="h-8 w-8 rounded-lg object-contain" />
+            <span className="font-extrabold text-white text-lg tracking-tight">Tapas Devlabs</span>
           </Link>
         </div>
 

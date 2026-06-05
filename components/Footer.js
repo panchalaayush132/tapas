@@ -5,7 +5,10 @@ export default function Footer() {
         
         {/* Brand Copyright */}
         <div className="flex flex-col items-center md:items-start space-y-2">
-          <img src="/logo.svg" alt="Tapas Devlabs" className="h-6 w-auto opacity-75 mb-2" />
+          <div className="flex items-center space-x-2 opacity-75 mb-1.5">
+            <img src="/logo.png" alt="Tapas Devlabs" className="h-6 w-6 rounded object-contain" />
+            <span className="font-bold text-white text-sm tracking-tight">Tapas Devlabs</span>
+          </div>
           <div>© {new Date().getFullYear()} Tapas Devlabs. All rights reserved.</div>
         </div>
 
