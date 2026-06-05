@@ -159,6 +159,10 @@ export default function Home() {
 
         {/* Call to Action & Contact Section */}
         <section id="contact" className="py-20 relative overflow-hidden animate-section scroll-mt-20">
+          <div id="contact-informative" className="absolute top-0" />
+          <div id="contact-dynamic" className="absolute top-0" />
+          <div id="contact-ecommerce" className="absolute top-0" />
+          <div id="contact-ott" className="absolute top-0" />
           <div className="absolute inset-0 bg-gradient-to-t from-accent/5 to-transparent pointer-events-none" />
           
           <div className="max-w-4xl mx-auto px-4 relative z-10">

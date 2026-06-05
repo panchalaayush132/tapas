@@ -1,7 +1,13 @@
 import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 
 export default function Services() {
   const [activeModal, setActiveModal] = useState(null)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   // Prevent scroll when modal is open
   useEffect(() => {
@@ -131,16 +137,16 @@ export default function Services() {
       </div>
 
       {/* Interactive Detail Modal Drawer */}
-      {activeModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex justify-center items-start py-10 md:py-16 px-4">
+      {activeModal && mounted && createPortal(
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-center items-center p-4">
           {/* Transparent click catcher behind card to close modal */}
           <div 
             onClick={() => setActiveModal(null)}
-            className="fixed inset-0 z-0 bg-transparent"
+            className="absolute inset-0 z-0 bg-transparent"
           />
 
           {/* Modal Container */}
-          <div className="relative z-10 glass-card border border-white/10 w-full max-w-2xl rounded-3xl p-6 md:p-10 shadow-2xl bg-darkBg/95 animate-float" style={{ animationDuration: '4s' }}>
+          <div className="relative z-10 glass-card border border-white/10 w-full max-w-2xl rounded-3xl p-6 md:p-10 shadow-2xl bg-darkBg/95 max-h-[90vh] overflow-y-auto animate-float" style={{ animationDuration: '4s' }}>
             {/* Top color accent strip */}
             <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-accent to-cyanGlow" />
 
@@ -233,7 +239,7 @@ export default function Services() {
 
           </div>
         </div>
-      )}
+      , document.body)}
     </section>
   )
 }

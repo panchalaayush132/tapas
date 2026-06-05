@@ -65,7 +65,7 @@ export default function Header() {
             Roadmap
             <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent transition-all duration-200 group-hover:w-full" />
           </Link>
-          <Link href="/contact" className="btn-premium px-5 py-2 rounded-lg text-sm transition-all duration-300">
+          <Link href={isHome ? "#contact" : "/#contact"} className="btn-premium px-5 py-2 rounded-lg text-sm transition-all duration-300">
             Contact
           </Link>
         </nav>
@@ -98,7 +98,7 @@ export default function Header() {
             Roadmap
           </Link>
           <Link 
-            href="/contact" 
+            href={isHome ? "#contact" : "/#contact"} 
             onClick={() => setOpen(false)}
             className="btn-premium py-3 rounded-xl text-center font-bold text-sm"
           >
