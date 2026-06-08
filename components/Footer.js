@@ -92,9 +92,9 @@ export default function Footer() {
 
                     {groups.map((g) => (
                         <div key={g.title} className="md:col-span-2">
-                            <h4 className="text-[11px] uppercase tracking-widest font-bold text-[var(--text)] mb-4">
+                            <h3 className="text-[11px] uppercase tracking-widest font-bold text-[var(--text)] mb-4">
                                 {g.title}
-                            </h4>
+                            </h3>
                             <ul className="space-y-2.5">
                                 {g.links.map((l) => (
                                     <li key={l.href}>
@@ -111,9 +111,9 @@ export default function Footer() {
                     ))}
 
                     <div className="md:col-span-3">
-                        <h4 className="text-[11px] uppercase tracking-widest font-bold text-[var(--text)] mb-4">
+                        <h3 className="text-[11px] uppercase tracking-widest font-bold text-[var(--text)] mb-4">
                             Contact
-                        </h4>
+                        </h3>
                         <ul className="space-y-2.5 text-sm text-muted">
                             <li>
                                 <a
