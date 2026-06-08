@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { motion } from 'framer-motion'
 
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
+import SEO from '../../components/SEO'
 import { posts, getPost } from '../../data/blog'
 
 export default function BlogPost({ post, related }) {
@@ -39,10 +39,40 @@ export default function BlogPost({ post, related }) {
 
     return (
         <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
-            <Head>
-                <title>{post.title} — Tapas Devlabs</title>
-                <meta name="description" content={post.excerpt} />
-            </Head>
+            <SEO
+                title={post.title}
+                description={post.excerpt}
+                type="article"
+                keywords={[
+                    `${post.category} engineering`,
+                    post.title,
+                    `${post.slug}`,
+                    'Tapas Devlabs blog'
+                ]}
+                jsonLd={{
+                    '@context': 'https://schema.org',
+                    '@type': 'BlogPosting',
+                    headline: post.title,
+                    description: post.excerpt,
+                    datePublished: new Date(post.date).toISOString(),
+                    author: {
+                        '@type': 'Person',
+                        name: post.author || 'Aayushya Panchal',
+                    },
+                    publisher: {
+                        '@type': 'Organization',
+                        name: 'Tapas Devlabs',
+                        logo: {
+                            '@type': 'ImageObject',
+                            url: 'https://tapasdevlabs.com/logo.png',
+                        },
+                    },
+                    mainEntityOfPage: {
+                        '@type': 'WebPage',
+                        '@id': `https://tapasdevlabs.com/blog/${post.slug}`,
+                    },
+                }}
+            />
 
             {/* Article reading progress bar */}
             <div

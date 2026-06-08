@@ -22,6 +22,7 @@ export default function PortfolioIndex() {
             <SEO
                 title="Work"
                 description="Selected case studies: headless e-commerce, OTT streaming, B2B SaaS dashboards, and high-performance marketing sites. Plus several projects under NDA."
+                keywords={['web development portfolio', 'portfolio case studies Himatnagar', 'website design case studies', 'Next.js project showcase']}
             />
             <Header />
 

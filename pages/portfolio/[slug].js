@@ -1,4 +1,3 @@
-import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { motion } from 'framer-motion'
@@ -6,6 +5,7 @@ import { motion } from 'framer-motion'
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import ProjectLogo from '../../components/ProjectLogo'
+import SEO from '../../components/SEO'
 import { projects, getProject } from '../../data/portfolio'
 
 export default function ProjectDetail({ project, nextProject }) {
@@ -20,10 +20,16 @@ export default function ProjectDetail({ project, nextProject }) {
 
     return (
         <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
-            <Head>
-                <title>{project.title} — Tapas Devlabs</title>
-                <meta name="description" content={project.summary} />
-            </Head>
+            <SEO
+                title={project.title}
+                description={project.summary}
+                keywords={[
+                    `${project.title} case study`,
+                    `${project.category} developer`,
+                    `${project.title} Tapas Devlabs`,
+                    'web development case study Himatnagar'
+                ]}
+            />
             <Header />
 
             <main>

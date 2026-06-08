@@ -24,6 +24,7 @@ export default function About() {
             <SEO
                 title="About"
                 description="Tapas Devlabs is a two-founder studio building premium web products from Himatnagar, Gujarat. Architecture-first, performance-obsessed, and honest about pricing."
+                keywords={['about Tapas Devlabs', 'Tapas founders Aayushya Janmey', 'web design studio Himatnagar', 'software developers Himatnagar']}
                 jsonLd={{
                     '@context': 'https://schema.org',
                     '@type': 'Organization',

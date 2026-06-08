@@ -7,6 +7,7 @@ import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
 import SectionHeader from '../components/SectionHeader'
 import MagneticButton from '../components/MagneticButton'
+import SEO from '../components/SEO'
 
 const services = [
     {
@@ -93,13 +94,11 @@ const process = [
 export default function Services() {
     return (
         <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
-            <Head>
-                <title>Services — Tapas Devlabs</title>
-                <meta
-                    name="description"
-                    content="Custom web applications, headless e-commerce, and OTT streaming platforms. Engineered for performance, security, and conversion."
-                />
-            </Head>
+            <SEO
+                title="Services"
+                description="Custom web applications, headless e-commerce storefronts, and OTT streaming platforms. Engineered for performance, security, and conversion by Himatnagar's premier web developers."
+                keywords={['web development services Himatnagar', 'ecommerce developer Gujarat', 'Next.js agency Himatnagar', 'custom OTT platform development']}
+            />
             <Header />
 
             <main>

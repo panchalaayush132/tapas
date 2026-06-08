@@ -49,8 +49,7 @@ export default function Hero() {
                     </h1>
 
                     <p className="hero-lead text-base sm:text-lg md:text-xl text-muted max-w-2xl mb-10 leading-relaxed">
-                        Tapas Devlabs designs ultra-premium web experiences, optimized for performance, security
-                        and conversion.
+                        Tapas Devlabs is the leading website developer in Himatnagar, Gujarat. We design ultra-premium web experiences optimized for performance, security, and conversion.
                     </p>
 
                     <div className="hero-ctas flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">

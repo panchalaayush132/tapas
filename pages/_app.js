@@ -31,38 +31,7 @@ function MyApp({ Component, pageProps }) {
     return (
         <>
             <Head>
-                <title>Tapas Devlabs — Premium Web Builders</title>
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-                <meta
-                    name="description"
-                    content="Tapas Devlabs builds ultra-premium, high-performance web applications, custom e-commerce stores, and OTT streaming platforms using Next.js, React, and Tailwind CSS."
-                />
-                <meta
-                    name="keywords"
-                    content="Tapas Devlabs, web development agency, Next.js developer, React developer, custom software architecture, e-commerce builders, OTT platform developers, premium website creators, high-performance web"
-                />
-                <meta name="robots" content="index, follow" />
-                <meta name="author" content="Tapas Devlabs" />
-
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://tapasdevlabs.com/" />
-                <meta property="og:title" content="Tapas Devlabs — Premium Web Builders" />
-                <meta
-                    property="og:description"
-                    content="We design and construct next-generation web applications, e-commerce storefronts, and subscription video portals optimized for speed, security, and growth."
-                />
-                <meta property="og:image" content="https://tapasdevlabs.com/logo.png" />
-
-                <meta property="twitter:card" content="summary_large_image" />
-                <meta property="twitter:url" content="https://tapasdevlabs.com/" />
-                <meta property="twitter:title" content="Tapas Devlabs — Premium Web Builders" />
-                <meta
-                    property="twitter:description"
-                    content="We design and construct next-generation web applications, e-commerce storefronts, and subscription video portals optimized for speed, security, and growth."
-                />
-                <meta property="twitter:image" content="https://tapasdevlabs.com/logo.png" />
-
                 <link rel="icon" type="image/png" href="/logo.png" />
             </Head>
 

@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
+import SEO from '../components/SEO'
 import { generalFaqs } from '../data/faqs'
 
 const groups = {
@@ -18,10 +19,23 @@ export default function FAQ() {
 
     return (
         <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
-            <Head>
-                <title>FAQ — Tapas Devlabs</title>
-                <meta name="description" content="Common questions about working with Tapas Devlabs: process, pricing, ownership, and what happens after launch." />
-            </Head>
+            <SEO
+                title="FAQ"
+                description="Common questions about working with Tapas Devlabs: process, pricing, code ownership, and what happens after launch."
+                keywords={['web design FAQ', 'website design process Himatnagar', 'hire web developer questions']}
+                jsonLd={{
+                    '@context': 'https://schema.org',
+                    '@type': 'FAQPage',
+                    mainEntity: generalFaqs.map((f) => ({
+                        '@type': 'Question',
+                        name: f.q,
+                        acceptedAnswer: {
+                            '@type': 'Answer',
+                            text: f.a,
+                        },
+                    })),
+                }}
+            />
             <Header />
 
             <main>

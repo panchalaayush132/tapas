@@ -12,6 +12,7 @@ import SectionHeader from '../components/SectionHeader'
 import StatsCounter from '../components/StatsCounter'
 import Testimonials from '../components/Testimonials'
 import ProjectLogo from '../components/ProjectLogo'
+import SEO from '../components/SEO'
 import { projects } from '../data/portfolio'
 import { testimonials } from '../data/testimonials'
 
@@ -75,38 +76,39 @@ export default function Home() {
 
     return (
         <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
-            <Head>
-                <title>Tapas Devlabs — Premium Web Builders & Software Architects</title>
-                <meta
-                    name="description"
-                    content="Tapas Devlabs designs and ships ultra-premium web applications, e-commerce, and OTT platforms on Next.js. Performance, security, and conversion — built in."
-                />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            '@context': 'https://schema.org',
-                            '@type': 'ProfessionalService',
-                            name: 'Tapas Devlabs',
-                            url: 'https://tapasdevlabs.com',
-                            telephone: '+917990386496',
-                            email: 'tapasdevlabs@gmail.com',
-                            foundingDate: '2026',
-                            priceRange: '₹19999 - ₹199999',
-                            address: {
-                                '@type': 'PostalAddress',
-                                addressLocality: 'Himatnagar',
-                                addressRegion: 'Gujarat',
-                                addressCountry: 'IN',
-                            },
-                            founder: [
-                                { '@type': 'Person', name: 'Aayushya Panchal' },
-                                { '@type': 'Person', name: 'Janmey Pandya' },
-                            ],
-                        }),
-                    }}
-                />
-            </Head>
+            <SEO
+                jsonLd={{
+                    '@context': 'https://schema.org',
+                    '@type': 'ProfessionalService',
+                    name: 'Tapas Devlabs',
+                    url: 'https://tapasdevlabs.com',
+                    logo: 'https://tapasdevlabs.com/logo.png',
+                    telephone: '+917990386496',
+                    email: 'tapasdevlabs@gmail.com',
+                    foundingDate: '2026',
+                    priceRange: '₹19999 - ₹199999',
+                    address: {
+                        '@type': 'PostalAddress',
+                        addressLocality: 'Himatnagar',
+                        addressRegion: 'Gujarat',
+                        postalCode: '383001',
+                        addressCountry: 'IN',
+                    },
+                    geo: {
+                        '@type': 'GeoCoordinates',
+                        latitude: '23.597965',
+                        longitude: '72.969818',
+                    },
+                    founder: [
+                        { '@type': 'Person', name: 'Aayushya Panchal' },
+                        { '@type': 'Person', name: 'Janmey Pandya' },
+                    ],
+                    sameAs: [
+                        'https://github.com/panchalaayush132/tapas',
+                        'https://www.linkedin.com/',
+                    ],
+                }}
+            />
 
             <Header />
 

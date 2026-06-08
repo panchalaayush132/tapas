@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import Head from 'next/head'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 
@@ -7,6 +6,7 @@ import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import PageHero from '../../components/PageHero'
 import SectionHeader from '../../components/SectionHeader'
+import SEO from '../../components/SEO'
 import { posts } from '../../data/blog'
 
 const categories = ['All', 'Performance', 'E-commerce', 'OTT', 'Design', 'Engineering', 'Studio']
@@ -19,13 +19,11 @@ export default function BlogIndex() {
 
     return (
         <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
-            <Head>
-                <title>Insights — Tapas Devlabs</title>
-                <meta
-                    name="description"
-                    content="Notes on web performance, e-commerce architecture, OTT streaming, and the engineering behind modern web products."
-                />
-            </Head>
+            <SEO
+                title="Insights"
+                description="Notes on web performance, headless e-commerce architecture, OTT video streaming, and the engineering decisions behind modern web products by Tapas Devlabs."
+                keywords={['web engineering blog', 'Next.js developer blog', 'web performance tips', 'ecommerce insights']}
+            />
             <Header />
 
             <main>

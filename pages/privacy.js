@@ -1,9 +1,8 @@
-import Head from 'next/head'
 import Link from 'next/link'
-
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
+import SEO from '../components/SEO'
 
 const sections = [
     {
@@ -56,9 +55,10 @@ const sections = [
 export default function Privacy() {
     return (
         <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
-            <Head>
-                <title>Privacy Policy — Tapas Devlabs</title>
-            </Head>
+            <SEO
+                title="Privacy Policy"
+                description="Privacy Policy for Tapas Devlabs. Learn how we handle your personal data and respect your privacy."
+            />
             <Header />
 
             <main>

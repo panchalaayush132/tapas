@@ -7,6 +7,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
 import SectionHeader from '../components/SectionHeader'
+import SEO from '../components/SEO'
 import { pricingFaqs } from '../data/faqs'
 
 const tiers = [
@@ -89,13 +90,11 @@ export default function Pricing() {
 
     return (
         <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
-            <Head>
-                <title>Pricing — Tapas Devlabs</title>
-                <meta
-                    name="description"
-                    content="Transparent project packages for landing pages, dynamic sites, e-commerce, and OTT platforms. No hidden fees."
-                />
-            </Head>
+            <SEO
+                title="Pricing"
+                description="Transparent project packages and pricing details for landing pages, dynamic CMS portals, headless e-commerce, and custom OTT platforms by Tapas Devlabs."
+                keywords={['web development pricing Himatnagar', 'website design cost Gujarat', 'freelance web developer rates']}
+            />
             <Header />
 
             <main>

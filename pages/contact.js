@@ -7,6 +7,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
 import ContactForm from '../components/ContactForm'
+import SEO from '../components/SEO'
 
 export default function Contact() {
     const router = useRouter()
@@ -29,13 +30,11 @@ export default function Contact() {
 
     return (
         <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-            <Head>
-                <title>Contact — Tapas Devlabs</title>
-                <meta
-                    name="description"
-                    content="Tell us about your project. Our architects will design a custom solution blueprint and respond within one business day."
-                />
-            </Head>
+            <SEO
+                title="Contact"
+                description="Get in touch with Tapas Devlabs, the premium web developer in Himatnagar, Gujarat. Tell us about your project and get a custom web blueprint within one business day."
+                keywords={['Contact Tapas', 'Hire web developer Himatnagar', 'Hire web developer Bimatnagar', 'Himatnagar website developers contact']}
+            />
             <Header />
 
             <main>

@@ -1,9 +1,8 @@
-import Head from 'next/head'
 import Link from 'next/link'
-
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
+import SEO from '../components/SEO'
 
 const sections = [
     {
@@ -66,9 +65,10 @@ const sections = [
 export default function Terms() {
     return (
         <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
-            <Head>
-                <title>Terms of Service — Tapas Devlabs</title>
-            </Head>
+            <SEO
+                title="Terms of Service"
+                description="Terms of Service for Tapas Devlabs. Read the terms and conditions for using our website and digital services."
+            />
             <Header />
 
             <main>
