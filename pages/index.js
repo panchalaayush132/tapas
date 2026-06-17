@@ -4,6 +4,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+import { motion } from 'framer-motion'
 
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -45,6 +46,29 @@ const servicesTeaser = [
         href: '/services#ott',
     },
 ]
+
+const cardContainerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+        opacity: 1,
+        transition: {
+            staggerChildren: 0.12,
+            delayChildren: 0.1,
+        },
+    },
+}
+
+const cardItemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.6,
+            ease: [0.25, 0.46, 0.45, 0.94],
+        },
+    },
+}
 
 export default function Home() {
     useEffect(() => {
@@ -116,122 +140,172 @@ export default function Home() {
                 <Hero />
 
                 {/* Stats Strip */}
-                <section className="relative section-pad border-y border-[var(--card-border)]">
+                <motion.section 
+                    className="relative section-pad border-y border-[var(--card-border)]"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    transition={{ duration: 0.8 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                >
                     <div className="max-w-6xl mx-auto px-4">
                         <StatsCounter stats={stats} />
                     </div>
-                </section>
+                </motion.section>
 
                 {/* Services teaser */}
                 <div className="animate-section">
-                    <section className="section-pad relative overflow-hidden">
+                    <motion.section 
+                        className="section-pad relative overflow-hidden"
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ duration: 0.8 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                    >
                         <div className="max-w-6xl mx-auto px-4 relative z-10">
                             <SectionHeader
                                 eyebrow="What we build"
                                 title="Three things, done exceptionally well"
                                 description="We do not try to be everything to everyone. We focus on the three categories where we can ship best-in-class work, every single time."
                             />
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <motion.div 
+                                className="grid grid-cols-1 md:grid-cols-3 gap-6"
+                                variants={cardContainerVariants}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                            >
                                 {servicesTeaser.map((s, i) => (
-                                    <Link
-                                        key={s.id}
-                                        href={s.href}
-                                        className="glass-card glow-hover rounded-2xl p-8 block"
-                                    >
-                                        <div className="text-3xl mb-4">
-                                            {i === 0 ? '◆' : i === 1 ? '◈' : '◇'}
-                                        </div>
-                                        <h3 className="text-xl font-bold text-[var(--text)] mb-2">{s.title}</h3>
-                                        <p className="text-sm text-muted leading-relaxed mb-4">{s.desc}</p>
-                                        <span className="text-xs font-bold text-accent inline-flex items-center gap-1">
-                                            Learn more
-                                            <span>→</span>
-                                        </span>
-                                    </Link>
+                                    <motion.div key={s.id} variants={cardItemVariants}>
+                                        <Link
+                                            href={s.href}
+                                            className="glass-card glow-hover rounded-2xl p-8 block h-full transition-all duration-300 hover:scale-105"
+                                        >
+                                            <div className="text-3xl mb-4">
+                                                {i === 0 ? '◆' : i === 1 ? '◈' : '◇'}
+                                            </div>
+                                            <h3 className="text-xl font-bold text-[var(--text)] mb-2">{s.title}</h3>
+                                            <p className="text-sm text-muted leading-relaxed mb-4">{s.desc}</p>
+                                            <span className="text-xs font-bold text-accent inline-flex items-center gap-1 transition-transform group-hover:translate-x-1">
+                                                Learn more
+                                                <span>→</span>
+                                            </span>
+                                        </Link>
+                                    </motion.div>
                                 ))}
-                            </div>
-                            <div className="mt-10 text-center">
+                            </motion.div>
+                            <motion.div 
+                                className="mt-10 text-center"
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.4, duration: 0.6 }}
+                                viewport={{ once: true }}
+                            >
                                 <Link href="/services" className="btn-outline px-6 py-3 rounded-xl text-sm font-semibold inline-block">
                                     View all services
                                 </Link>
-                            </div>
+                            </motion.div>
                         </div>
-                    </section>
+                    </motion.section>
                 </div>
 
                 {/* Featured Projects */}
                 <div className="animate-section">
-                    <section className="section-pad relative overflow-hidden bg-[var(--bg-2)]">
+                    <motion.section 
+                        className="section-pad relative overflow-hidden bg-[var(--bg-2)]"
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ duration: 0.8 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                    >
                         <div className="max-w-6xl mx-auto px-4 relative z-10">
                             <SectionHeader
                                 eyebrow="Selected work"
                                 title="Featured projects"
                                 description="A small sample of what we have shipped recently. Full case studies live on the work page."
                             />
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <motion.div 
+                                className="grid grid-cols-1 md:grid-cols-2 gap-6"
+                                variants={cardContainerVariants}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                            >
                                 {featuredProjects.map((p) => (
-                                    <Link
-                                        key={p.slug}
-                                        href={`/portfolio/${p.slug}`}
-                                        className="group glass-card glow-hover rounded-2xl overflow-hidden block"
-                                    >
-                                        <div
-                                            className="aspect-[16/10] relative overflow-hidden"
-                                            style={{ background: p.cover }}
+                                    <motion.div key={p.slug} variants={cardItemVariants}>
+                                        <Link
+                                            href={`/portfolio/${p.slug}`}
+                                            className="group glass-card glow-hover rounded-2xl overflow-hidden block transition-all duration-300 hover:scale-105"
                                         >
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                                            <div className="absolute top-4 left-4">
-                                                <ProjectLogo
-                                                    monogram={p.monogram}
-                                                    accent={p.accent}
-                                                    size={60}
-                                                />
-                                            </div>
-                                            <div className="absolute top-4 right-4">
-                                                <span className="badge bg-white/90 text-black border-0">
-                                                    {p.category}
-                                                </span>
-                                            </div>
-                                            <div className="absolute bottom-4 right-4 text-white/90 text-xs font-mono">
-                                                {p.year}
-                                            </div>
-                                        </div>
-                                        <div className="p-6">
-                                            <h3 className="text-lg font-bold text-[var(--text)] mb-1 group-hover:text-accent transition-colors">
-                                                {p.title}
-                                            </h3>
-                                            <p className="text-sm text-muted leading-relaxed line-clamp-2">
-                                                {p.summary}
-                                            </p>
-                                            <div className="mt-4 flex flex-wrap gap-1.5">
-                                                {p.tags.slice(0, 3).map((t) => (
-                                                    <span
-                                                        key={t}
-                                                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--card-border)] text-muted"
-                                                    >
-                                                        {t}
+                                            <div
+                                                className="aspect-[16/10] relative overflow-hidden"
+                                                style={{ background: p.cover }}
+                                            >
+                                                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                                                <div className="absolute top-4 left-4">
+                                                    <ProjectLogo
+                                                        monogram={p.monogram}
+                                                        accent={p.accent}
+                                                        size={60}
+                                                    />
+                                                </div>
+                                                <div className="absolute top-4 right-4">
+                                                    <span className="badge bg-white/90 text-black border-0">
+                                                        {p.category}
                                                     </span>
-                                                ))}
+                                                </div>
+                                                <div className="absolute bottom-4 right-4 text-white/90 text-xs font-mono">
+                                                    {p.year}
+                                                </div>
                                             </div>
-                                        </div>
-                                    </Link>
+                                            <div className="p-6">
+                                                <h3 className="text-lg font-bold text-[var(--text)] mb-1 group-hover:text-accent transition-colors">
+                                                    {p.title}
+                                                </h3>
+                                                <p className="text-sm text-muted leading-relaxed line-clamp-2">
+                                                    {p.summary}
+                                                </p>
+                                                <div className="mt-4 flex flex-wrap gap-1.5">
+                                                    {p.tags.slice(0, 3).map((t) => (
+                                                        <span
+                                                            key={t}
+                                                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--card-border)] text-muted"
+                                                        >
+                                                            {t}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        </Link>
+                                    </motion.div>
                                 ))}
-                            </div>
-                            <div className="mt-10 text-center">
+                            </motion.div>
+                            <motion.div 
+                                className="mt-10 text-center"
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.4, duration: 0.6 }}
+                                viewport={{ once: true }}
+                            >
                                 <Link
                                     href="/portfolio"
                                     className="btn-premium px-6 py-3 rounded-xl text-sm font-bold inline-block"
                                 >
                                     See all work
                                 </Link>
-                            </div>
+                            </motion.div>
                         </div>
-                    </section>
+                    </motion.section>
                 </div>
 
                 {/* Testimonials */}
                 <div className="animate-section">
-                    <section className="section-pad relative overflow-hidden">
+                    <motion.section 
+                        className="section-pad relative overflow-hidden"
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ duration: 0.8 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                    >
                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[40vw] bg-accent/5 rounded-full filter blur-[120px] pointer-events-none" />
                         <div className="max-w-6xl mx-auto px-4 relative z-10">
                             <SectionHeader
@@ -240,14 +314,24 @@ export default function Home() {
                             />
                             <Testimonials items={testimonials} />
                         </div>
-                    </section>
+                    </motion.section>
                 </div>
 
                 {/* CTA */}
                 <div className="animate-section">
-                    <section className="section-pad relative overflow-hidden">
+                    <motion.section 
+                        className="section-pad relative overflow-hidden"
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ duration: 0.8 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                    >
                         <div className="max-w-5xl mx-auto px-4 relative z-10">
-                            <div className="relative overflow-hidden glass-card rounded-3xl p-10 md:p-16 text-center">
+                            <motion.div 
+                                className="relative overflow-hidden glass-card rounded-3xl p-10 md:p-16 text-center"
+                                whileHover={{ scale: 1.02 }}
+                                transition={{ duration: 0.3 }}
+                            >
                                 <div className="absolute -top-20 -right-20 w-72 h-72 bg-accent/20 rounded-full filter blur-[80px]" />
                                 <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-cyanGlow/20 rounded-full filter blur-[80px]" />
                                 <div className="relative z-10">
@@ -269,9 +353,9 @@ export default function Home() {
                                         </Link>
                                     </div>
                                 </div>
-                            </div>
+                            </motion.div>
                         </div>
-                    </section>
+                    </motion.section>
                 </div>
             </main>
 
