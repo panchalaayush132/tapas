@@ -1,15 +1,23 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
+import { ArrowRight, CaretDown } from '@phosphor-icons/react'
+
+const moduleNames = {
+    gsap: 'Bespoke GSAP choreography',
+    cms: 'Editable headless CMS',
+    seo: 'Schema.org & dynamic OG cards',
+    multi: 'Multi-language routing',
+}
 
 export default function ContactForm({ preSelectedTier }) {
     const router = useRouter()
     const [state, setState] = useState({ loading: false, ok: null, message: '' })
-    const [selectedTier, setSelectedTier] = useState(preSelectedTier || 'Service tier (choose)')
+    const [selectedTier, setSelectedTier] = useState(preSelectedTier || 'Select a scope')
+    const [brief, setBrief] = useState('')
 
     useEffect(() => {
         if (preSelectedTier) {
             setSelectedTier(preSelectedTier)
-            return
         }
         if (!router.isReady) return
         const hash = window.location.hash
@@ -30,13 +38,27 @@ export default function ContactForm({ preSelectedTier }) {
             }
             if (map[tier.toLowerCase()]) setSelectedTier(map[tier.toLowerCase()])
         }
-    }, [router.isReady, router.query.tier, preSelectedTier])
+        const mods = router.query.modules
+        if (typeof mods === 'string' && mods.trim()) {
+            const labels = mods
+                .split(',')
+                .map((id) => moduleNames[id.trim()])
+                .filter(Boolean)
+            if (labels.length) {
+                setBrief((prev) =>
+                    prev
+                        ? prev
+                        : `Interested modules: ${labels.join(', ')}.\n\nProject details: `
+                )
+            }
+        }
+    }, [router.isReady, router.query.tier, router.query.modules, preSelectedTier])
 
     async function submit(e) {
         e.preventDefault()
         const fd = new FormData(e.target)
         const body = Object.fromEntries(fd.entries())
-        setState((s) => ({ ...s, loading: true, ok: null }))
+        setState({ loading: true, ok: null, message: '' })
         try {
             const res = await fetch('/api/contact', {
                 method: 'POST',
@@ -45,11 +67,20 @@ export default function ContactForm({ preSelectedTier }) {
             })
             const data = await res.json()
             if (res.ok) {
-                setState({ loading: false, ok: true, message: 'Thanks — we received your message.' })
+                setState({
+                    loading: false,
+                    ok: true,
+                    message: 'Received. We will reply within one business day.',
+                })
                 e.target.reset()
-                setSelectedTier('Service tier (choose)')
+                setBrief('')
+                setSelectedTier('Select a scope')
             } else {
-                setState({ loading: false, ok: false, message: data?.error || 'Submission failed' })
+                setState({
+                    loading: false,
+                    ok: false,
+                    message: data?.error || 'Could not submit right now. Please email us directly.',
+                })
             }
         } catch (err) {
             setState({ loading: false, ok: false, message: err.message })
@@ -57,105 +88,129 @@ export default function ContactForm({ preSelectedTier }) {
     }
 
     return (
-        <form
-            onSubmit={submit}
-            className="contact-form w-full glass-card rounded-2xl p-6 md:p-10 border border-[var(--card-border)]"
-            id="contact"
-        >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <form onSubmit={submit} className="surface-card rounded-xl p-6 md:p-9" id="contact">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                 <div>
-                    <label className="block text-[11px] font-bold text-muted uppercase tracking-wider mb-2">
+                    <label htmlFor="contact-name" className="block eyebrow mb-2">
                         Full Name
                     </label>
-                    <input name="name" placeholder="e.g. Jane Doe" required className="input-cyber" />
-                </div>
-                <div>
-                    <label className="block text-[11px] font-bold text-muted uppercase tracking-wider mb-2">
-                        Company Name (Optional)
-                    </label>
-                    <input name="company" placeholder="e.g. Acme Corp" className="input-cyber" />
-                </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <div>
-                    <label className="block text-[11px] font-bold text-muted uppercase tracking-wider mb-2">
-                        Email Address
-                    </label>
                     <input
-                        name="email"
-                        type="email"
-                        placeholder="e.g. jane@company.com"
+                        id="contact-name"
+                        name="name"
+                        placeholder="Your name"
                         required
-                        className="input-cyber"
+                        className="field-input"
                     />
                 </div>
                 <div>
-                    <label className="block text-[11px] font-bold text-muted uppercase tracking-wider mb-2">
-                        Phone Number
+                    <label htmlFor="contact-company" className="block eyebrow mb-2">
+                        Company (Optional)
                     </label>
-                    <input name="phone" placeholder="e.g. +91 98765 43210" className="input-cyber" />
+                    <input
+                        id="contact-company"
+                        name="company"
+                        placeholder="Organization name"
+                        className="field-input"
+                    />
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                <div>
+                    <label htmlFor="contact-email" className="block eyebrow mb-2">
+                        Email Address
+                    </label>
+                    <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        placeholder="you@company.com"
+                        required
+                        className="field-input"
+                    />
+                </div>
+                <div>
+                    <label htmlFor="contact-phone" className="block eyebrow mb-2">
+                        Phone (Optional)
+                    </label>
+                    <input
+                        id="contact-phone"
+                        name="phone"
+                        placeholder="+91 ..."
+                        className="field-input"
+                    />
+                </div>
+            </div>
+
+            <div className="mb-5">
+                <label htmlFor="contact-tier" className="block eyebrow mb-2">
+                    Project Scope
+                </label>
+                <div className="relative">
+                    <select
+                        id="contact-tier"
+                        name="tier"
+                        value={selectedTier}
+                        onChange={(e) => setSelectedTier(e.target.value)}
+                        className="field-input appearance-none cursor-pointer pr-10"
+                    >
+                        <option>Select a scope</option>
+                        <option>Informative</option>
+                        <option>Dynamic</option>
+                        <option>E-commerce</option>
+                        <option>OTT</option>
+                        <option>Custom / Not Sure</option>
+                    </select>
+                    <CaretDown
+                        size={15}
+                        weight="regular"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted"
+                    />
                 </div>
             </div>
 
             <div className="mb-6">
-                <label className="block text-[11px] font-bold text-muted uppercase tracking-wider mb-2">
-                    Service Tier Interest
-                </label>
-                <select
-                    name="tier"
-                    value={selectedTier}
-                    onChange={(e) => setSelectedTier(e.target.value)}
-                    className="input-cyber appearance-none cursor-pointer"
-                    style={{
-                        backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239aa4b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>")`,
-                        backgroundRepeat: 'no-repeat',
-                        backgroundPosition: 'right 16px center',
-                        backgroundSize: '16px',
-                    }}
-                >
-                    <option>Service tier (choose)</option>
-                    <option>Informative</option>
-                    <option>Dynamic</option>
-                    <option>E-commerce</option>
-                    <option>OTT</option>
-                    <option>Custom / Not Sure</option>
-                </select>
-            </div>
-
-            <div className="mb-6">
-                <label className="block text-[11px] font-bold text-muted uppercase tracking-wider mb-2">
+                <label htmlFor="contact-message" className="block eyebrow mb-2">
                     Project Brief
                 </label>
                 <textarea
+                    id="contact-message"
                     name="message"
                     rows="5"
-                    placeholder="Describe your goals, tech stack preference, and target timeline..."
-                    className="input-cyber resize-none"
-                ></textarea>
+                    required
+                    value={brief}
+                    onChange={(e) => setBrief(e.target.value)}
+                    placeholder="What are you building, what is your target timeline, and is there an existing site or reference?"
+                    className="field-input resize-y"
+                />
             </div>
 
-            <div className="form-actions mt-8 flex flex-col items-center">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                 <button
-                    className="btn-premium px-8 py-4 rounded-xl font-bold w-full md:w-auto min-w-[200px]"
+                    className="btn-primary px-6 py-3.5 rounded-md text-sm"
                     type="submit"
                     disabled={state.loading}
                 >
-                    {state.loading ? 'Sending Request...' : 'Send Message'}
+                    <span>{state.loading ? 'Sending…' : 'Send inquiry'}</span>
+                    <ArrowRight size={15} weight="regular" aria-hidden="true" />
                 </button>
+                <span className="text-xs text-muted">Direct reply from the founders.</span>
             </div>
 
-            {state.message && (
-                <div
-                    className={`mt-6 p-4 rounded-xl text-center text-xs font-semibold border transition-all ${
-                        state.ok
-                            ? 'bg-green-500/10 border-green-500/30 text-green-500'
-                            : 'bg-red-500/10 border-red-500/30 text-red-500'
-                    }`}
-                >
-                    {state.message}
-                </div>
-            )}
+            <div aria-live="polite">
+                {state.message && (
+                    <div
+                        className={`mt-5 px-4 py-3 rounded-md text-xs font-medium border ${
+                            state.ok
+                                ? 'border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)]'
+                                : 'border-red-500/40 bg-red-500/5 text-red-600 dark:text-red-400'
+                        }`}
+                    >
+                        {state.message}
+                    </div>
+                )}
+            </div>
         </form>
     )
 }

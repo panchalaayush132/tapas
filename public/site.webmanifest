@@ -1,0 +1,16 @@
+{
+    "name": "Tapas Devlabs",
+    "short_name": "Tapas",
+    "description": "Independent web engineering studio in Himatnagar, Gujarat building B2B portals, e-commerce stores, and Next.js applications.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f8f8f6",
+    "theme_color": "#111113",
+    "icons": [
+        {
+            "src": "/logo.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

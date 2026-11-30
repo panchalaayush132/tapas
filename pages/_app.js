@@ -2,13 +2,28 @@ import '../styles/globals.css'
 import Head from 'next/head'
 import { useState, useEffect } from 'react'
 import Router from 'next/router'
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 
 import Layout from '../components/Layout'
 
-const inter = Inter({
-    subsets: ['latin'],
-    weight: ['300', '400', '500', '600', '700', '800'],
+const archivo = localFont({
+    src: '../styles/fonts/archivo-latin.woff2',
+    weight: '100 900',
+    variable: '--font-display',
+    display: 'swap',
+})
+
+const inter = localFont({
+    src: '../styles/fonts/inter-latin.woff2',
+    weight: '100 900',
+    variable: '--font-sans',
+    display: 'swap',
+})
+
+const jetbrainsMono = localFont({
+    src: '../styles/fonts/jetbrains-mono-latin.woff2',
+    weight: '100 800',
+    variable: '--font-mono',
     display: 'swap',
 })
 
@@ -35,7 +50,9 @@ function MyApp({ Component, pageProps }) {
                 <link rel="icon" type="image/png" href="/logo.png" />
             </Head>
 
-            <div className={`${loading ? 'page page-transition' : 'page'} ${inter.className}`}>
+            <div
+                className={`${loading ? 'page page-transition' : 'page'} ${archivo.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans`}
+            >
                 <div className={loading ? 'top-bar active' : 'top-bar'} aria-hidden />
                 <Layout>
                     <Component {...pageProps} />

@@ -1,113 +1,157 @@
-import { useEffect } from 'react'
-import Head from 'next/head'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+    ArrowRight,
+    ArrowUpRight,
+    Code,
+    ShoppingBag,
+    MonitorPlay,
+    Check,
+    Plus,
+} from '@phosphor-icons/react'
 
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Hero from '../components/Hero'
+import CraftTicker from '../components/CraftTicker'
 import SectionHeader from '../components/SectionHeader'
-import StatsCounter from '../components/StatsCounter'
-import Testimonials from '../components/Testimonials'
-import ProjectLogo from '../components/ProjectLogo'
+import SpotlightCard from '../components/SpotlightCard'
 import SEO from '../components/SEO'
+import { useEditorialMotion } from '../components/MotionPrimitives'
 import { projects } from '../data/portfolio'
-import { testimonials } from '../data/testimonials'
+import { SITE_URL, organizationSchema, websiteSchema } from '../lib/seo'
 
-const featuredProjects = projects.slice(0, 4)
-
-const stats = [
-    { value: 5, suffix: '+', label: 'Projects shipped' },
-    { value: 5, suffix: '+', label: 'Happy clients' },
-    { value: 99, suffix: '', label: 'Lighthouse avg' },
-    { value: 2, suffix: '', label: 'Co-founders' },
+const capabilities = [
+    {
+        num: '01',
+        id: 'web-apps',
+        title: 'Custom Web Applications & Portals',
+        price: 'From ₹7,999',
+        timeline: '2–5 weeks',
+        desc: 'Fast, structured Next.js websites, B2B catalogs, and internal web software built for clarity and longevity.',
+        stack: ['Next.js', 'React', 'Tailwind CSS', 'PostgreSQL', 'Prisma'],
+        deliverables: [
+            'Edge-cached SSR or static delivery',
+            'Structured product or service architecture',
+            'Technical SEO + Schema.org metadata',
+        ],
+        href: '/services#web-apps',
+        Icon: Code,
+    },
+    {
+        num: '02',
+        id: 'ecommerce',
+        title: 'E-commerce Storefronts',
+        price: 'From ₹47,999',
+        timeline: '5–8 weeks',
+        desc: 'Headless storefronts with sub-second catalog navigation, custom cart flows, and Razorpay or Stripe checkout.',
+        stack: ['Next.js Commerce', 'Headless Shopify', 'Razorpay', 'Stripe'],
+        deliverables: [
+            'Filterable catalog & variant swatches',
+            'Slide-over cart drawer & single-page checkout',
+            'Inventory & automated order receipts',
+        ],
+        href: '/services#ecommerce',
+        Icon: ShoppingBag,
+    },
+    {
+        num: '03',
+        id: 'ott',
+        title: 'OTT & Streaming Platforms',
+        price: 'From ₹1,45,999',
+        timeline: '8–12 weeks',
+        desc: 'Subscription video platforms with signed playback, multi-bitrate HLS delivery, and content admin consoles.',
+        stack: ['Mux / Cloudflare Stream', 'AWS MediaConvert', 'Signed JWT', 'Stripe Billing'],
+        deliverables: [
+            'Adaptive bitrate HLS / DASH player',
+            'Member profiles, watchlists & entitlements',
+            'Automated upload-to-CDN transcode pipeline',
+        ],
+        href: '/services#ott',
+        Icon: MonitorPlay,
+    },
 ]
 
-const servicesTeaser = [
+const workflow = [
     {
-        id: 'web-apps',
-        title: 'Custom Web Apps',
-        desc: 'High-performance Next.js applications with pixel-perfect UI and rock-solid architecture.',
-        href: '/services#web-apps',
+        step: '01',
+        title: 'Scope & Architecture',
+        desc: 'We align on business goals, sitemap, data schema, and a realistic week-by-week schedule before writing code.',
+        artifact: 'Written scope, route map & database schema',
+        points: [
+            'Requirements & buyer flow mapping',
+            'Fixed milestone timeline',
+            'Stack & hosting selection',
+        ],
     },
     {
-        id: 'ecommerce',
-        title: 'E-commerce Platforms',
-        desc: 'Headless storefronts engineered for conversion, speed, and global scale.',
-        href: '/services#ecommerce',
+        step: '02',
+        title: 'Interface & Hierarchy',
+        desc: 'Clean typography, intentional whitespace, and mobile-first layouts engineered for real buyers — not template flair.',
+        artifact: 'Component system & interactive prototypes',
+        points: [
+            'Swiss editorial layout grid',
+            'Accessible light & dark themes',
+            'Mobile-first responsive specs',
+        ],
     },
     {
-        id: 'ott',
-        title: 'OTT & Streaming',
-        desc: 'Subscription video platforms with adaptive playback and gated content delivery.',
-        href: '/services#ott',
+        step: '03',
+        title: 'Engineering & Motion',
+        desc: 'Production Next.js implementation with restrained GSAP/Framer motion, accessible controls, and strict performance budgets.',
+        artifact: 'Live staging preview URL updated weekly',
+        points: [
+            'GSAP ScrollTrigger & SplitText motion',
+            'Core Web Vitals optimization',
+            'API & payment/CMS wiring',
+        ],
+    },
+    {
+        step: '04',
+        title: 'Deployment & Handover',
+        desc: 'Full repository ownership, production DNS/SSL setup, and 30 days of direct post-launch support from the founders.',
+        artifact: 'Full Git repository & production launch',
+        points: [
+            'Custom domain, SSL & SEO metadata',
+            '100% code & asset ownership',
+            '30-day direct founder support',
+        ],
     },
 ]
 
 export default function Home() {
-    useEffect(() => {
-        if (typeof window === 'undefined') return
-        gsap.registerPlugin(ScrollTrigger)
-        const sections = document.querySelectorAll('.animate-section')
-        const isMobile = window.innerWidth < 768
-        sections.forEach((section) => {
-            gsap.fromTo(
-                section,
-                { opacity: 0, y: isMobile ? 18 : 40 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: isMobile ? 0.5 : 0.8,
-                    ease: 'power2.out',
-                    scrollTrigger: {
-                        trigger: section,
-                        start: isMobile ? 'top 92%' : 'top 85%',
-                        toggleActions: 'play none none none',
-                    },
-                }
-            )
-        })
-        return () => {
-            ScrollTrigger.getAll().forEach((t) => t.kill())
-        }
-    }, [])
+    const pageRef = useRef(null)
+    const [activeCap, setActiveCap] = useState(0)
+    const [activeStep, setActiveStep] = useState(0)
+    useEditorialMotion(pageRef)
+
+    const featured = projects[0]
+    const currentStep = workflow[activeStep]
 
     return (
-        <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
+        <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
-                jsonLd={{
-                    '@context': 'https://schema.org',
-                    '@type': 'ProfessionalService',
-                    name: 'Tapas Devlabs',
-                    url: 'https://tapasdevlabs.com',
-                    logo: 'https://tapasdevlabs.com/logo.png',
-                    telephone: '+917990386496',
-                    email: 'tapasdevlabs@gmail.com',
-                    foundingDate: '2026',
-                    priceRange: '₹19999 - ₹199999',
-                    address: {
-                        '@type': 'PostalAddress',
-                        addressLocality: 'Himatnagar',
-                        addressRegion: 'Gujarat',
-                        postalCode: '383001',
-                        addressCountry: 'IN',
+                ogEyebrow="Tapas Devlabs · Himatnagar, Gujarat"
+                keywords={[
+                    'Next.js web development studio',
+                    'B2B portal development India',
+                    'website developer Himatnagar Gujarat',
+                    'custom e-commerce Next.js',
+                ]}
+                jsonLd={[
+                    organizationSchema(),
+                    websiteSchema(),
+                    {
+                        '@type': 'WebPage',
+                        '@id': `${SITE_URL}/#webpage`,
+                        url: SITE_URL,
+                        name: 'Tapas Devlabs — Web Engineering & Product Studio',
+                        isPartOf: { '@id': `${SITE_URL}/#website` },
+                        about: { '@id': `${SITE_URL}/#organization` },
+                        inLanguage: 'en-IN',
                     },
-                    geo: {
-                        '@type': 'GeoCoordinates',
-                        latitude: '23.597965',
-                        longitude: '72.969818',
-                    },
-                    founder: [
-                        { '@type': 'Person', name: 'Aayushya Panchal' },
-                        { '@type': 'Person', name: 'Janmey Pandya' },
-                    ],
-                    sameAs: [
-                        'https://github.com/panchalaayush132/tapas',
-                        'https://www.linkedin.com/',
-                    ],
-                }}
+                ]}
             />
 
             <Header />
@@ -115,164 +159,406 @@ export default function Home() {
             <main>
                 <Hero />
 
-                {/* Stats Strip */}
-                <section className="relative section-pad border-y border-[var(--card-border)]">
-                    <div className="max-w-6xl mx-auto px-4">
-                        <StatsCounter stats={stats} />
+                <CraftTicker />
+
+                {/* Selected Work — Amogh Supply Editorial Stage */}
+                {featured && (
+                    <section className="section-pad bg-[var(--bg-2)] border-b border-[var(--border)]">
+                        <div className="max-w-6xl mx-auto px-5 sm:px-6">
+                            <SectionHeader
+                                eyebrow="Selected Work"
+                                title="Shipped for real operations"
+                                description="We only publish verified client work. Here is our recent live launch."
+                            />
+
+                            <div data-reveal>
+                                <SpotlightCard className="rounded-2xl">
+                                    <div className="grid grid-cols-1 lg:grid-cols-12">
+                                        {/* Architectural Dark Stage framing crisp white logo plaque */}
+                                        <div className="lg:col-span-5 relative bg-[#111113] border-b lg:border-b-0 lg:border-r border-[var(--border)] p-8 sm:p-12 flex flex-col justify-between min-h-[320px] overflow-hidden">
+                                            <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#91919c]">
+                                                <span>CASE 01</span>
+                                                <span className="inline-flex items-center gap-1.5 text-[#f4f4f2]">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-[#5b9bff]" />
+                                                    Live · 2026
+                                                </span>
+                                            </div>
+
+                                            <div className="my-6 bg-white rounded-xl p-8 sm:p-10 flex items-center justify-center shadow-lg">
+                                                <img
+                                                    data-parallax-media
+                                                    src={featured.logo}
+                                                    alt={`${featured.title} logo`}
+                                                    className="max-h-32 w-auto object-contain transition-transform duration-500 ease-out hover:scale-[1.04]"
+                                                />
+                                            </div>
+
+                                            <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#91919c]">
+                                                <span>{featured.location}</span>
+                                                <span>amoghsupply.com</span>
+                                            </div>
+                                        </div>
+
+                                        <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+                                            <div>
+                                                <div className="flex flex-wrap items-center gap-3 mb-4">
+                                                    <span className="eyebrow">{featured.category}</span>
+                                                    <span className="text-muted text-xs">·</span>
+                                                    <span className="eyebrow">{featured.year}</span>
+                                                </div>
+
+                                                <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)] mb-3">
+                                                    {featured.title} — {featured.subtitle}
+                                                </h3>
+
+                                                <p className="text-sm sm:text-base text-[var(--text-soft)] leading-relaxed mb-6">
+                                                    {featured.summary}
+                                                </p>
+
+                                                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-[var(--border)] mb-6">
+                                                    {featured.specs.map((spec) => (
+                                                        <div key={spec.label}>
+                                                            <dt className="eyebrow mb-1">{spec.label}</dt>
+                                                            <dd className="text-xs font-medium text-[var(--text)]">
+                                                                {spec.value}
+                                                            </dd>
+                                                        </div>
+                                                    ))}
+                                                </dl>
+
+                                                <div className="flex flex-wrap gap-2 mb-8">
+                                                    {featured.tags.map((t) => (
+                                                        <span key={t} className="tag-pill">
+                                                            {t}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            <div className="flex flex-wrap items-center gap-4">
+                                                <Link
+                                                    href={`/portfolio/${featured.slug}`}
+                                                    className="btn-primary px-5 py-2.5 rounded-md text-xs sm:text-sm"
+                                                >
+                                                    <span>Read case study</span>
+                                                    <ArrowRight size={15} weight="regular" aria-hidden="true" />
+                                                </Link>
+                                                {featured.liveUrl && (
+                                                    <a
+                                                        href={featured.liveUrl}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="btn-secondary px-5 py-2.5 rounded-md text-xs sm:text-sm"
+                                                    >
+                                                        <span>Visit amoghsupply.com</span>
+                                                        <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
+                                                    </a>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </SpotlightCard>
+                            </div>
+                        </div>
+                    </section>
+                )}
+
+                {/* Capabilities — Interactive Editorial Index */}
+                <section className="section-pad">
+                    <div className="max-w-6xl mx-auto px-5 sm:px-6">
+                        <SectionHeader
+                            eyebrow="Capabilities"
+                            title="Three tracks, engineered end-to-end"
+                            description="Select any discipline to inspect stack, deliverables, and starting investment."
+                        />
+
+                        <div data-reveal className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+                            {capabilities.map(({ num, id, title, price, timeline, desc, stack, deliverables, href, Icon }, idx) => {
+                                const isOpen = activeCap === idx
+                                return (
+                                    <div key={id} className="transition-colors">
+                                        <button
+                                            type="button"
+                                            onClick={() => setActiveCap(idx)}
+                                            aria-expanded={isOpen}
+                                            className="w-full py-6 sm:py-8 text-left grid grid-cols-1 md:grid-cols-12 gap-4 items-center group"
+                                        >
+                                            <div className="md:col-span-6 flex items-center gap-4 sm:gap-6">
+                                                <span className="eyebrow w-7">{num}</span>
+                                                <Icon
+                                                    size={20}
+                                                    weight="regular"
+                                                    aria-hidden="true"
+                                                    className={`shrink-0 transition-colors ${
+                                                        isOpen
+                                                            ? 'text-[var(--text)]'
+                                                            : 'text-muted group-hover:text-[var(--text)]'
+                                                    }`}
+                                                />
+                                                <h3
+                                                    className={`font-display text-xl sm:text-2xl tracking-tight transition-colors ${
+                                                        isOpen
+                                                            ? 'font-semibold text-[var(--text)]'
+                                                            : 'font-medium text-[var(--text-soft)] group-hover:text-[var(--text)]'
+                                                    }`}
+                                                >
+                                                    {title}
+                                                </h3>
+                                            </div>
+
+                                            <div className="md:col-span-4 flex items-center gap-4 md:justify-end">
+                                                <span className="font-mono text-xs sm:text-sm text-[var(--text)]">
+                                                    {price}
+                                                </span>
+                                                <span className="text-muted text-xs">·</span>
+                                                <span className="font-mono text-xs text-muted">
+                                                    {timeline}
+                                                </span>
+                                            </div>
+
+                                            <div className="md:col-span-2 flex md:justify-end">
+                                                <span className="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center text-muted group-hover:border-[var(--text)] group-hover:text-[var(--text)] transition-colors">
+                                                    <Plus
+                                                        size={14}
+                                                        weight="regular"
+                                                        aria-hidden="true"
+                                                        className={`transition-transform duration-200 ${
+                                                            isOpen ? 'rotate-45 text-[var(--text)]' : ''
+                                                        }`}
+                                                    />
+                                                </span>
+                                            </div>
+                                        </button>
+
+                                        <AnimatePresence initial={false}>
+                                            {isOpen && (
+                                                <motion.div
+                                                    initial={{ height: 0, opacity: 0 }}
+                                                    animate={{ height: 'auto', opacity: 1 }}
+                                                    exit={{ height: 0, opacity: 0 }}
+                                                    transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                                                    className="overflow-hidden"
+                                                >
+                                                    <div className="pb-8 pt-2 pl-0 md:pl-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+                                                        <div className="lg:col-span-7 space-y-4">
+                                                            <p className="text-sm sm:text-base text-[var(--text-soft)] leading-relaxed max-w-xl">
+                                                                {desc}
+                                                            </p>
+                                                            <div className="flex flex-wrap gap-2">
+                                                                {stack.map((s) => (
+                                                                    <span key={s} className="tag-pill">
+                                                                        {s}
+                                                                    </span>
+                                                                ))}
+                                                            </div>
+                                                        </div>
+
+                                                        <div className="lg:col-span-5 surface-muted rounded-xl p-5 space-y-4">
+                                                            <ul className="space-y-2">
+                                                                {deliverables.map((d) => (
+                                                                    <li
+                                                                        key={d}
+                                                                        className="flex items-start gap-2 text-xs text-[var(--text-soft)]"
+                                                                    >
+                                                                        <Check
+                                                                            size={14}
+                                                                            weight="regular"
+                                                                            aria-hidden="true"
+                                                                            className="text-[var(--text)] mt-0.5 shrink-0"
+                                                                        />
+                                                                        <span>{d}</span>
+                                                                    </li>
+                                                                ))}
+                                                            </ul>
+                                                            <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between">
+                                                                <Link
+                                                                    href={href}
+                                                                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text)] hover:underline underline-offset-4"
+                                                                >
+                                                                    <span>Full technical scope</span>
+                                                                    <ArrowRight
+                                                                        size={13}
+                                                                        weight="regular"
+                                                                        aria-hidden="true"
+                                                                    />
+                                                                </Link>
+                                                                <Link
+                                                                    href="/pricing"
+                                                                    className="eyebrow hover:text-[var(--text)] transition-colors"
+                                                                >
+                                                                    Compare →
+                                                                </Link>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    </div>
+                                )
+                            })}
+                        </div>
                     </div>
                 </section>
 
-                {/* Services teaser */}
-                <div className="animate-section">
-                    <section className="section-pad relative overflow-hidden">
-                        <div className="max-w-6xl mx-auto px-4 relative z-10">
-                            <SectionHeader
-                                eyebrow="What we build"
-                                title="Three things, done exceptionally well"
-                                description="We do not try to be everything to everyone. We focus on the three categories where we can ship best-in-class work, every single time."
-                            />
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                {servicesTeaser.map((s, i) => (
-                                    <Link
-                                        key={s.id}
-                                        href={s.href}
-                                        className="glass-card glow-hover rounded-2xl p-8 block"
-                                    >
-                                        <div className="text-3xl mb-4">
-                                            {i === 0 ? '◆' : i === 1 ? '◈' : '◇'}
-                                        </div>
-                                        <h3 className="text-xl font-bold text-[var(--text)] mb-2">{s.title}</h3>
-                                        <p className="text-sm text-muted leading-relaxed mb-4">{s.desc}</p>
-                                        <span className="text-xs font-bold text-accent inline-flex items-center gap-1">
-                                            Learn more
-                                            <span>→</span>
-                                        </span>
-                                    </Link>
-                                ))}
-                            </div>
-                            <div className="mt-10 text-center">
-                                <Link href="/services" className="btn-outline px-6 py-3 rounded-xl text-sm font-semibold inline-block">
-                                    View all services
-                                </Link>
-                            </div>
-                        </div>
-                    </section>
-                </div>
+                {/* Interactive Process Scrubber */}
+                <section className="section-pad bg-[var(--bg-2)] border-y border-[var(--border)]">
+                    <div className="max-w-6xl mx-auto px-5 sm:px-6">
+                        <SectionHeader
+                            eyebrow="Process"
+                            title="How projects move from brief to production"
+                            description="Inspect each phase of our milestone-driven workflow."
+                        />
 
-                {/* Featured Projects */}
-                <div className="animate-section">
-                    <section className="section-pad relative overflow-hidden bg-[var(--bg-2)]">
-                        <div className="max-w-6xl mx-auto px-4 relative z-10">
-                            <SectionHeader
-                                eyebrow="Selected work"
-                                title="Featured projects"
-                                description="A small sample of what we have shipped recently. Full case studies live on the work page."
-                            />
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {featuredProjects.map((p) => (
-                                    <Link
-                                        key={p.slug}
-                                        href={`/portfolio/${p.slug}`}
-                                        className="group glass-card glow-hover rounded-2xl overflow-hidden block"
-                                    >
-                                        <div
-                                            className="aspect-[16/10] relative overflow-hidden"
-                                            style={{ background: p.cover }}
-                                        >
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                                            <div className="absolute top-4 left-4">
-                                                <ProjectLogo
-                                                    monogram={p.monogram}
-                                                    accent={p.accent}
-                                                    size={60}
-                                                />
-                                            </div>
-                                            <div className="absolute top-4 right-4">
-                                                <span className="badge bg-white/90 text-black border-0">
-                                                    {p.category}
-                                                </span>
-                                            </div>
-                                            <div className="absolute bottom-4 right-4 text-white/90 text-xs font-mono">
-                                                {p.year}
-                                            </div>
-                                        </div>
-                                        <div className="p-6">
-                                            <h3 className="text-lg font-bold text-[var(--text)] mb-1 group-hover:text-accent transition-colors">
-                                                {p.title}
-                                            </h3>
-                                            <p className="text-sm text-muted leading-relaxed line-clamp-2">
-                                                {p.summary}
-                                            </p>
-                                            <div className="mt-4 flex flex-wrap gap-1.5">
-                                                {p.tags.slice(0, 3).map((t) => (
-                                                    <span
-                                                        key={t}
-                                                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--card-border)] text-muted"
-                                                    >
-                                                        {t}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </Link>
-                                ))}
-                            </div>
-                            <div className="mt-10 text-center">
-                                <Link
-                                    href="/portfolio"
-                                    className="btn-premium px-6 py-3 rounded-xl text-sm font-bold inline-block"
+                        <div data-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                            <div className="lg:col-span-5 space-y-4">
+                                <div className="h-[2px] w-full bg-[var(--border)] overflow-hidden rounded-full">
+                                    <motion.div
+                                        className="h-full bg-[var(--text)]"
+                                        animate={{ width: `${((activeStep + 1) / workflow.length) * 100}%` }}
+                                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                                    />
+                                </div>
+
+                                <div
+                                    role="tablist"
+                                    aria-label="Studio workflow phases"
+                                    className="flex flex-col divide-y divide-[var(--border)] border-b border-[var(--border)]"
                                 >
-                                    See all work
-                                </Link>
+                                    {workflow.map((w, idx) => {
+                                        const selected = idx === activeStep
+                                        return (
+                                            <button
+                                                key={w.step}
+                                                role="tab"
+                                                type="button"
+                                                aria-selected={selected}
+                                                onClick={() => setActiveStep(idx)}
+                                                className="relative py-4 px-3 text-left flex items-center justify-between gap-4 transition-colors"
+                                            >
+                                                {selected && (
+                                                    <motion.span
+                                                        layoutId="workflow-active"
+                                                        className="absolute left-0 top-2 bottom-2 w-[2px] bg-[var(--text)]"
+                                                        transition={{
+                                                            type: 'spring',
+                                                            stiffness: 380,
+                                                            damping: 32,
+                                                        }}
+                                                    />
+                                                )}
+                                                <div className="flex items-center gap-4 pl-2">
+                                                    <span className="eyebrow">{w.step}</span>
+                                                    <span
+                                                        className={`font-display text-base transition-colors ${
+                                                            selected
+                                                                ? 'font-semibold text-[var(--text)]'
+                                                                : 'font-normal text-muted hover:text-[var(--text)]'
+                                                        }`}
+                                                    >
+                                                        {w.title}
+                                                    </span>
+                                                </div>
+                                                <ArrowRight
+                                                    size={14}
+                                                    weight="regular"
+                                                    aria-hidden="true"
+                                                    className={`transition-all duration-200 ${
+                                                        selected
+                                                            ? 'opacity-100 translate-x-0 text-[var(--text)]'
+                                                            : 'opacity-0 -translate-x-1'
+                                                    }`}
+                                                />
+                                            </button>
+                                        )
+                                    })}
+                                </div>
                             </div>
-                        </div>
-                    </section>
-                </div>
 
-                {/* Testimonials */}
-                <div className="animate-section">
-                    <section className="section-pad relative overflow-hidden">
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[40vw] bg-accent/5 rounded-full filter blur-[120px] pointer-events-none" />
-                        <div className="max-w-6xl mx-auto px-4 relative z-10">
-                            <SectionHeader
-                                eyebrow="Clients"
-                                title="What people say about working with us"
-                            />
-                            <Testimonials items={testimonials} />
-                        </div>
-                    </section>
-                </div>
+                            <div className="lg:col-span-7">
+                                <div className="surface-card rounded-2xl p-7 sm:p-9 min-h-[260px] flex flex-col justify-between">
+                                    <AnimatePresence mode="wait">
+                                        <motion.div
+                                            key={currentStep.step}
+                                            initial={{ opacity: 0, y: 10 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -8 }}
+                                            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                                            className="space-y-6"
+                                        >
+                                            <div>
+                                                <div className="eyebrow mb-2">
+                                                    Phase {currentStep.step} · Output: {currentStep.artifact}
+                                                </div>
+                                                <h3 className="font-display text-2xl font-semibold text-[var(--text)] mb-3">
+                                                    {currentStep.title}
+                                                </h3>
+                                                <p className="text-sm sm:text-base text-[var(--text-soft)] leading-relaxed">
+                                                    {currentStep.desc}
+                                                </p>
+                                            </div>
 
-                {/* CTA */}
-                <div className="animate-section">
-                    <section className="section-pad relative overflow-hidden">
-                        <div className="max-w-5xl mx-auto px-4 relative z-10">
-                            <div className="relative overflow-hidden glass-card rounded-3xl p-10 md:p-16 text-center">
-                                <div className="absolute -top-20 -right-20 w-72 h-72 bg-accent/20 rounded-full filter blur-[80px]" />
-                                <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-cyanGlow/20 rounded-full filter blur-[80px]" />
-                                <div className="relative z-10">
-                                    <span className="chip mb-4">Available · Q4 2025</span>
-                                    <h2 className="text-3xl md:text-5xl font-extrabold text-[var(--text)] tracking-tight max-w-2xl mx-auto leading-tight">
-                                        Ready to build something{' '}
-                                        <span className="text-gradient">exceptional</span>?
-                                    </h2>
-                                    <p className="text-muted text-sm md:text-base mt-5 max-w-xl mx-auto">
-                                        No payment gateways — just tell us about your project. We respond within
-                                        one business day with a custom solution blueprint.
-                                    </p>
-                                    <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                                        <Link href="/contact" className="btn-premium px-7 py-3.5 rounded-xl text-sm font-bold w-full sm:w-auto">
-                                            Start your project
-                                        </Link>
-                                        <Link href="/pricing" className="btn-outline px-7 py-3.5 rounded-xl text-sm font-semibold w-full sm:w-auto">
-                                            See pricing
-                                        </Link>
-                                    </div>
+                                            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-[var(--border)]">
+                                                {currentStep.points.map((pt) => (
+                                                    <li
+                                                        key={pt}
+                                                        className="flex items-start gap-2 text-xs text-muted leading-snug"
+                                                    >
+                                                        <Check
+                                                            size={14}
+                                                            weight="regular"
+                                                            aria-hidden="true"
+                                                            className="text-[var(--text)] mt-0.5 shrink-0"
+                                                        />
+                                                        <span>{pt}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </motion.div>
+                                    </AnimatePresence>
                                 </div>
                             </div>
                         </div>
-                    </section>
-                </div>
+                    </div>
+                </section>
+
+                {/* Inverted High-Contrast Closing Band */}
+                <section className="section-pad">
+                    <div className="max-w-6xl mx-auto px-5 sm:px-6">
+                        <div
+                            data-reveal
+                            className="inverted-surface rounded-2xl p-8 sm:p-12 md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+                        >
+                            <div className="lg:col-span-8">
+                                <div className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-70 mb-3">
+                                    Inquiries · Himatnagar & Remote
+                                </div>
+                                <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.08]">
+                                    Planning a new site or custom web product?
+                                </h2>
+                                <p className="text-sm sm:text-base opacity-80 mt-4 max-w-xl leading-relaxed">
+                                    Send a short brief. We reply within one business day with an
+                                    honest assessment, suggested architecture, and timeline.
+                                </p>
+                            </div>
+                            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+                                <Link
+                                    href="/contact"
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-sm font-medium bg-[var(--bg)] text-[var(--text)] hover:opacity-90 transition-opacity w-full sm:w-auto lg:w-full"
+                                >
+                                    <span>Start a project</span>
+                                    <ArrowRight size={15} weight="regular" aria-hidden="true" />
+                                </Link>
+                                <Link
+                                    href="/pricing"
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-sm font-medium border border-current/30 hover:border-current transition-colors w-full sm:w-auto lg:w-full"
+                                >
+                                    <span>View starting pricing</span>
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </main>
 
             <Footer />

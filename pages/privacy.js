@@ -1,63 +1,53 @@
+import { useRef } from 'react'
 import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
 import SEO from '../components/SEO'
+import { useEditorialMotion } from '../components/MotionPrimitives'
 
 const sections = [
     {
         title: '1. Information we collect',
         body: [
-            'We collect information you provide directly to us when you fill out a contact form, request a quote, subscribe to our newsletter, or otherwise communicate with us. This may include your name, email address, phone number, company name, and the contents of your message.',
-            'We also collect limited technical data automatically when you visit our site, including your IP address, browser type, device type, and pages visited. We use this data to understand how the site is used and to improve it.',
+            'We collect information you provide directly when submitting a project inquiry or contacting us by email. This includes your name, email address, optional phone number, organization name, and project brief.',
         ],
     },
     {
         title: '2. How we use your information',
         body: [
-            'We use the information we collect to respond to your inquiries, deliver the services you have requested, send you updates about our work (only if you opted in), and improve our website and offerings.',
-            'We never sell, rent, or trade your personal information to third parties.',
+            'We use inquiry details solely to review your project request, respond to you, and prepare a technical scope or proposal. We do not sell, rent, or trade contact details to third parties.',
         ],
     },
     {
-        title: '3. Cookies',
+        title: '3. Local storage',
         body: [
-            'Our website uses a small number of cookies and local storage to remember your theme preference (dark or light) and to measure anonymous usage. We do not use advertising cookies.',
+            'The site stores your selected color theme (light or dark) in browser local storage so the preference persists across visits. We do not run advertising trackers.',
         ],
     },
     {
-        title: '4. Data storage and security',
+        title: '4. Data retention & deletion',
         body: [
-            'Contact form submissions are stored in a secure database and emailed to our team. We retain lead data for up to 24 months unless you ask us to delete it sooner.',
-            'Our production infrastructure runs on Vercel and uses industry-standard encryption in transit and at rest.',
+            'Inquiry records are retained only as long as needed for project communication. To request access, correction, or deletion of your inquiry data, write to tapasdevlabs@gmail.com.',
         ],
     },
     {
-        title: '5. Your rights',
+        title: '5. Contact',
         body: [
-            'You have the right to access, correct, or delete the personal data we hold about you. To exercise any of these rights, email us at tapasdevlabs@gmail.com and we will respond within 30 days.',
-        ],
-    },
-    {
-        title: '6. Changes to this policy',
-        body: [
-            'We may update this privacy policy from time to time. The most recent revision date is shown at the top of this page. Material changes will be communicated by email if you are on our list.',
-        ],
-    },
-    {
-        title: '7. Contact',
-        body: [
-            'Questions about this policy? Email us at tapasdevlabs@gmail.com or call +91 79903 86496.',
+            'Questions about this policy can be directed to tapasdevlabs@gmail.com or +91 79903 86496.',
         ],
     },
 ]
 
 export default function Privacy() {
+    const pageRef = useRef(null)
+    useEditorialMotion(pageRef)
+
     return (
-        <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
+        <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
                 title="Privacy Policy"
-                description="Privacy Policy for Tapas Devlabs. Learn how we handle your personal data and respect your privacy."
+                description="Privacy Policy for Tapas Devlabs."
             />
             <Header />
 
@@ -65,24 +55,29 @@ export default function Privacy() {
                 <PageHero
                     eyebrow="Legal"
                     title="Privacy policy"
-                    description="Last updated: September 2025. Plain-English summary of what we collect, why, and your rights."
+                    description="Updated 2026. Plain-language summary of what inquiry data we handle."
                 />
 
-                <section className="pb-20">
-                    <div className="max-w-3xl mx-auto px-4 space-y-8">
+                <section className="pb-24">
+                    <div className="max-w-3xl mx-auto px-5 sm:px-6 space-y-6">
                         {sections.map((s) => (
-                            <div key={s.title} className="glass-card rounded-2xl p-7">
-                                <h2 className="text-lg font-bold text-[var(--text)] mb-3">{s.title}</h2>
+                            <div key={s.title} className="surface-card rounded-xl p-6 sm:p-7">
+                                <h2 className="font-display text-lg font-semibold text-[var(--text)] mb-3">
+                                    {s.title}
+                                </h2>
                                 {s.body.map((p, i) => (
-                                    <p key={i} className="text-sm md:text-base text-muted leading-relaxed mb-3 last:mb-0">
+                                    <p
+                                        key={i}
+                                        className="text-sm sm:text-base text-muted leading-relaxed mb-3 last:mb-0"
+                                    >
                                         {p}
                                     </p>
                                 ))}
                             </div>
                         ))}
 
-                        <div className="text-center pt-8">
-                            <Link href="/contact" className="btn-premium px-7 py-3 rounded-xl text-sm font-bold inline-block">
+                        <div className="pt-4">
+                            <Link href="/contact" className="btn-secondary px-5 py-2.5 rounded-md text-sm">
                                 Contact us
                             </Link>
                         </div>

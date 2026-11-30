@@ -8,7 +8,7 @@ export default function ScrollProgress() {
         const onScroll = () => {
             const h = document.documentElement
             const total = h.scrollHeight - h.clientHeight
-            const pct = total > 0 ? (h.scrollTop / total) * 100 : 0
+            const pct = total > 0 ? Math.min(Math.max(h.scrollTop / total, 0), 1) : 0
             setProgress(pct)
         }
         window.addEventListener('scroll', onScroll, { passive: true })
@@ -18,9 +18,9 @@ export default function ScrollProgress() {
 
     return (
         <div
-            className="reading-progress"
-            style={{ width: `${progress}%` }}
-            aria-hidden
+            className="reading-progress w-full"
+            style={{ transform: `scaleX(${progress})` }}
+            aria-hidden="true"
         />
     )
 }

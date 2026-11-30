@@ -1,73 +1,59 @@
+import { useRef } from 'react'
 import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
 import SEO from '../components/SEO'
+import { useEditorialMotion } from '../components/MotionPrimitives'
 
 const sections = [
     {
         title: '1. Acceptance of terms',
         body: [
-            'By accessing or using tapasdevlabs.com, you agree to be bound by these terms of service. If you do not agree, please do not use the site.',
+            'By accessing tapasdevlabs.com, you agree to these terms of service.',
         ],
     },
     {
-        title: '2. Services',
+        title: '2. Scope & engagement',
         body: [
-            'Tapas Devlabs provides web design, web development, e-commerce, and OTT platform services. Specific deliverables, timelines, and fees are agreed upon in a separate written proposal or statement of work before any project begins.',
+            'Tapas Devlabs provides web design and software engineering services. Specific deliverables, milestones, and fees are governed by the written statement of work agreed upon for each project.',
         ],
     },
     {
         title: '3. Intellectual property',
         body: [
-            'All content on this site — text, graphics, logos, code samples — is the property of Tapas Devlabs or its contributors and is protected by applicable copyright laws.',
-            'For client projects, intellectual property is assigned to the client on final payment, as detailed in the project statement of work.',
+            'All website materials on tapasdevlabs.com belong to Tapas Devlabs unless otherwise noted. For client builds, repository code and agreed deliverables are assigned to the client upon final milestone payment.',
         ],
     },
     {
-        title: '4. Use of the site',
+        title: '4. Disclaimers',
         body: [
-            'You agree not to misuse the site, attempt to gain unauthorized access, or use the site to engage in unlawful activity. We reserve the right to suspend access for users who violate these terms.',
+            'This website is provided on an "as is" basis for informational and inquiry purposes.',
         ],
     },
     {
-        title: '5. Disclaimers',
+        title: '5. Governing law',
         body: [
-            'The site is provided "as is" without warranties of any kind. We do our best to keep the site available and accurate, but we cannot guarantee uninterrupted access or error-free content.',
+            'These terms are governed by the laws of India, with jurisdiction in Gujarat.',
         ],
     },
     {
-        title: '6. Limitation of liability',
+        title: '6. Contact',
         body: [
-            'To the maximum extent permitted by law, Tapas Devlabs will not be liable for any indirect, incidental, or consequential damages arising from your use of this site.',
-        ],
-    },
-    {
-        title: '7. Governing law',
-        body: [
-            'These terms are governed by the laws of India. Any disputes will be resolved in the courts of Ahmedabad, Gujarat.',
-        ],
-    },
-    {
-        title: '8. Changes',
-        body: [
-            'We may update these terms from time to time. The most recent revision date is shown at the top of this page. Continued use of the site after changes constitutes acceptance of the new terms.',
-        ],
-    },
-    {
-        title: '9. Contact',
-        body: [
-            'Questions about these terms? Email us at tapasdevlabs@gmail.com.',
+            'For questions regarding these terms, email tapasdevlabs@gmail.com.',
         ],
     },
 ]
 
 export default function Terms() {
+    const pageRef = useRef(null)
+    useEditorialMotion(pageRef)
+
     return (
-        <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
+        <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
                 title="Terms of Service"
-                description="Terms of Service for Tapas Devlabs. Read the terms and conditions for using our website and digital services."
+                description="Terms of Service for Tapas Devlabs."
             />
             <Header />
 
@@ -75,24 +61,29 @@ export default function Terms() {
                 <PageHero
                     eyebrow="Legal"
                     title="Terms of service"
-                    description="Last updated: September 2025. The rules of the road for using this site and engaging our studio."
+                    description="Updated 2026. Basic terms governing use of this website."
                 />
 
-                <section className="pb-20">
-                    <div className="max-w-3xl mx-auto px-4 space-y-8">
+                <section className="pb-24">
+                    <div className="max-w-3xl mx-auto px-5 sm:px-6 space-y-6">
                         {sections.map((s) => (
-                            <div key={s.title} className="glass-card rounded-2xl p-7">
-                                <h2 className="text-lg font-bold text-[var(--text)] mb-3">{s.title}</h2>
+                            <div key={s.title} className="surface-card rounded-xl p-6 sm:p-7">
+                                <h2 className="font-display text-lg font-semibold text-[var(--text)] mb-3">
+                                    {s.title}
+                                </h2>
                                 {s.body.map((p, i) => (
-                                    <p key={i} className="text-sm md:text-base text-muted leading-relaxed mb-3 last:mb-0">
+                                    <p
+                                        key={i}
+                                        className="text-sm sm:text-base text-muted leading-relaxed mb-3 last:mb-0"
+                                    >
                                         {p}
                                     </p>
                                 ))}
                             </div>
                         ))}
 
-                        <div className="text-center pt-8">
-                            <Link href="/contact" className="btn-premium px-7 py-3 rounded-xl text-sm font-bold inline-block">
+                        <div className="pt-4">
+                            <Link href="/contact" className="btn-secondary px-5 py-2.5 rounded-md text-sm">
                                 Contact us
                             </Link>
                         </div>

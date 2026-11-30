@@ -1,153 +1,172 @@
-import { useState } from 'react'
-import Head from 'next/head'
+import { useRef } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react'
 
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import PageHero from '../../components/PageHero'
-import ProjectLogo from '../../components/ProjectLogo'
+import SpotlightCard from '../../components/SpotlightCard'
 import SEO from '../../components/SEO'
+import { useEditorialMotion } from '../../components/MotionPrimitives'
 import { projects } from '../../data/portfolio'
-
-const categories = ['All', 'Web Application', 'E-commerce', 'OTT & Streaming', 'Marketing']
+import { SITE_URL, breadcrumbSchema, organizationSchema } from '../../lib/seo'
 
 export default function PortfolioIndex() {
-    const [filter, setFilter] = useState('All')
-
-    const filtered = filter === 'All' ? projects : projects.filter((p) => p.category === filter)
+    const pageRef = useRef(null)
+    useEditorialMotion(pageRef)
 
     return (
-        <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
+        <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
                 title="Work"
-                description="Selected case studies: headless e-commerce, OTT streaming, B2B SaaS dashboards, and high-performance marketing sites. Plus several projects under NDA."
-                keywords={['web development portfolio', 'portfolio case studies Himatnagar', 'website design case studies', 'Next.js project showcase']}
+                ogEyebrow="Verified Client Work"
+                description="Live client work engineered by Tapas Devlabs, including the B2B industrial minerals catalog for Amogh Supply."
+                keywords={[
+                    'Tapas Devlabs portfolio',
+                    'Amogh Supply website',
+                    'B2B industrial website case study',
+                ]}
+                jsonLd={[
+                    organizationSchema(),
+                    breadcrumbSchema([
+                        { name: 'Home', path: '/' },
+                        { name: 'Work', path: '/portfolio' },
+                    ]),
+                    {
+                        '@type': 'CollectionPage',
+                        name: 'Selected Work — Tapas Devlabs',
+                        url: `${SITE_URL}/portfolio`,
+                        mainEntity: {
+                            '@type': 'ItemList',
+                            itemListElement: projects.map((p, idx) => ({
+                                '@type': 'ListItem',
+                                position: idx + 1,
+                                url: `${SITE_URL}/portfolio/${p.slug}`,
+                                name: `${p.title} — ${p.subtitle}`,
+                            })),
+                        },
+                    },
+                ]}
             />
             <Header />
 
             <main>
                 <PageHero
-                    eyebrow="Selected work"
-                    title="Projects we are proud of"
-                    description="A mix of e-commerce, OTT, SaaS, and corporate builds. Click any project to see the full case study."
+                    eyebrow="Selected Work"
+                    title="Verified builds in production"
+                    description="We only list real, live client engagements here — no fictional concepts, inflated metrics, or placeholder case studies."
                 />
 
-                <section className="pb-20">
-                    <div className="max-w-6xl mx-auto px-4">
-                        <div className="flex flex-wrap items-center gap-2 mb-10">
-                            {categories.map((c) => (
-                                <button
-                                    key={c}
-                                    onClick={() => setFilter(c)}
-                                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
-                                        filter === c
-                                            ? 'bg-accent text-white shadow-[0_0_18px_rgba(124,92,255,0.3)]'
-                                            : 'glass-card text-muted hover:text-[var(--text)]'
-                                    }`}
-                                >
-                                    {c}
-                                </button>
-                            ))}
-                            <span className="ml-auto text-xs text-muted font-mono">
-                                {filtered.length} project{filtered.length !== 1 ? 's' : ''}
-                            </span>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {filtered.map((p, i) => (
-                                <motion.div
-                                    key={p.slug}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.4, delay: i * 0.05 }}
-                                >
-                                    <Link
-                                        href={`/portfolio/${p.slug}`}
-                                        className="group glass-card glow-hover rounded-2xl overflow-hidden block"
-                                    >
-                                        <div
-                                            className="aspect-[16/9] relative overflow-hidden"
-                                            style={{ background: p.cover }}
-                                        >
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
-                                            <div className="absolute top-4 left-4">
-                                                <ProjectLogo
-                                                    monogram={p.monogram}
-                                                    accent={p.accent}
-                                                    size={64}
+                <section className="pb-24">
+                    <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-8">
+                        {projects.map((p) => (
+                            <article key={p.slug} data-reveal>
+                                <SpotlightCard className="rounded-2xl">
+                                    <div className="grid grid-cols-1 lg:grid-cols-12">
+                                        <div className="lg:col-span-5 relative bg-[#111113] border-b lg:border-b-0 lg:border-r border-[var(--border)] p-8 sm:p-12 flex flex-col justify-between min-h-[300px] overflow-hidden">
+                                            <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#91919c]">
+                                                <span>CASE 01</span>
+                                                <span className="inline-flex items-center gap-1.5 text-[#f4f4f2]">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-[#5b9bff]" />
+                                                    Live · {p.year}
+                                                </span>
+                                            </div>
+                                            <div className="my-6 bg-white rounded-xl p-8 sm:p-10 flex items-center justify-center shadow-lg">
+                                                <img
+                                                    data-parallax-media
+                                                    src={p.logo}
+                                                    alt={`${p.title} logo`}
+                                                    className="max-h-32 w-auto object-contain transition-transform duration-500 ease-out hover:scale-[1.04]"
                                                 />
                                             </div>
-                                            <div className="absolute top-4 right-4">
-                                                <span className="badge bg-white/95 text-black border-0">
-                                                    {p.category}
-                                                </span>
-                                            </div>
-                                            <div className="absolute bottom-4 right-4 text-white/90 text-xs font-mono">
-                                                {p.year}
-                                            </div>
-                                            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                                <span className="px-4 py-2 rounded-full bg-white/95 text-black text-xs font-bold">
-                                                    View case study →
-                                                </span>
+                                            <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#91919c]">
+                                                <span>{p.location}</span>
+                                                <span>amoghsupply.com</span>
                                             </div>
                                         </div>
-                                        <div className="p-6">
-                                            <h3 className="text-lg font-bold text-[var(--text)] mb-1 group-hover:text-accent transition-colors">
-                                                {p.title}
-                                            </h3>
-                                            <p className="text-sm text-muted leading-relaxed line-clamp-2 mb-4">
-                                                {p.summary}
-                                            </p>
-                                            <div className="flex flex-wrap gap-1.5">
-                                                {p.tags.map((t) => (
-                                                    <span
-                                                        key={t}
-                                                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--card-border)] text-muted"
+
+                                        <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+                                            <div>
+                                                <div className="flex flex-wrap items-center gap-3 mb-4">
+                                                    <span className="eyebrow">{p.category}</span>
+                                                    <span className="text-muted text-xs">·</span>
+                                                    <span className="eyebrow">{p.location}</span>
+                                                    <span className="text-muted text-xs">·</span>
+                                                    <span className="eyebrow">{p.year}</span>
+                                                </div>
+
+                                                <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)] mb-3">
+                                                    {p.title} — {p.subtitle}
+                                                </h2>
+                                                <p className="text-sm sm:text-base text-[var(--text-soft)] leading-relaxed mb-6">
+                                                    {p.summary}
+                                                </p>
+
+                                                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-[var(--border)] mb-6">
+                                                    {p.specs.map((spec) => (
+                                                        <div key={spec.label}>
+                                                            <dt className="eyebrow mb-1">{spec.label}</dt>
+                                                            <dd className="text-xs font-medium text-[var(--text)]">
+                                                                {spec.value}
+                                                            </dd>
+                                                        </div>
+                                                    ))}
+                                                </dl>
+
+                                                <div className="flex flex-wrap gap-2 mb-8">
+                                                    {p.tags.map((t) => (
+                                                        <span key={t} className="tag-pill">
+                                                            {t}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            <div className="flex flex-wrap items-center gap-3.5">
+                                                <Link
+                                                    href={`/portfolio/${p.slug}`}
+                                                    className="btn-primary px-5 py-2.5 rounded-md text-xs sm:text-sm"
+                                                >
+                                                    <span>Full case study</span>
+                                                    <ArrowRight size={15} weight="regular" aria-hidden="true" />
+                                                </Link>
+                                                {p.liveUrl && (
+                                                    <a
+                                                        href={p.liveUrl}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="btn-secondary px-5 py-2.5 rounded-md text-xs sm:text-sm"
                                                     >
-                                                        {t}
-                                                    </span>
-                                                ))}
+                                                        <span>Visit live site</span>
+                                                        <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
+                                                    </a>
+                                                )}
                                             </div>
                                         </div>
-                                    </Link>
-                                </motion.div>
-                            ))}
-                        </div>
+                                    </div>
+                                </SpotlightCard>
+                            </article>
+                        ))}
 
-                        {filtered.length === 0 && (
-                            <div className="text-center py-20 text-muted">No projects in this category yet.</div>
-                        )}
-
-                        <div className="mt-12 glass-card rounded-2xl p-6 md:p-8 text-center">
-                            <div className="text-xs uppercase tracking-widest font-bold text-accent mb-2">
-                                More under NDA
-                            </div>
-                            <p className="text-sm md:text-base text-[var(--text-soft)] leading-relaxed max-w-2xl mx-auto">
-                                Several additional client projects (fintech, healthcare, enterprise SaaS) are
-                                protected by NDAs and cannot be shown publicly. Reach out and we will share
-                                relevant work in private.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <section className="section-pad bg-[var(--bg-2)] border-t border-[var(--card-border)]">
-                    <div className="max-w-3xl mx-auto px-4 text-center">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--text)] tracking-tight">
-                            Want to be the next case study?
-                        </h2>
-                        <p className="text-muted mt-4">
-                            We have slots open for 2026. Tell us about your project and we will tell you whether we
-                            are the right team for it.
-                        </p>
-                        <Link
-                            href="/contact"
-                            className="mt-8 inline-block btn-premium px-7 py-3.5 rounded-xl text-sm font-bold"
+                        <div
+                            data-reveal
+                            className="surface-muted rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                         >
-                            Start a project
-                        </Link>
+                            <div>
+                                <div className="eyebrow mb-1.5">Building next</div>
+                                <p className="text-sm text-[var(--text-soft)]">
+                                    We keep our public archive strictly limited to shipped client work.
+                                    Have a project in mind?
+                                </p>
+                            </div>
+                            <Link
+                                href="/contact"
+                                className="btn-primary px-5 py-2.5 rounded-md text-xs sm:text-sm shrink-0"
+                            >
+                                <span>Start a project</span>
+                                <ArrowRight size={14} weight="regular" aria-hidden="true" />
+                            </Link>
+                        </div>
                     </div>
                 </section>
             </main>

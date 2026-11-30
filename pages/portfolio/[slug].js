@@ -1,123 +1,177 @@
+import { useRef } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { motion } from 'framer-motion'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from '@phosphor-icons/react'
 
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
-import ProjectLogo from '../../components/ProjectLogo'
+import Breadcrumbs from '../../components/Breadcrumbs'
 import SEO from '../../components/SEO'
+import { useEditorialMotion } from '../../components/MotionPrimitives'
 import { projects, getProject } from '../../data/portfolio'
+import { SITE_URL, breadcrumbSchema, organizationSchema } from '../../lib/seo'
 
-export default function ProjectDetail({ project, nextProject }) {
+export default function ProjectDetail({ project }) {
     const router = useRouter()
+    const pageRef = useRef(null)
+    useEditorialMotion(pageRef, [project?.slug])
+
     if (router.isFallback || !project) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-[var(--bg)] text-[var(--text)]">
-                <div className="text-muted">Loading…</div>
+                <div className="text-sm text-muted">Loading…</div>
             </div>
         )
     }
 
     return (
-        <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
+        <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
-                title={project.title}
+                title={`${project.title} — ${project.subtitle}`}
+                ogEyebrow={`Case Study · ${project.category}`}
                 description={project.summary}
                 keywords={[
                     `${project.title} case study`,
-                    `${project.category} developer`,
-                    `${project.title} Tapas Devlabs`,
-                    'web development case study Himatnagar'
+                    `${project.title} website`,
+                    `${project.category} Next.js build`,
+                ]}
+                jsonLd={[
+                    organizationSchema(),
+                    breadcrumbSchema([
+                        { name: 'Home', path: '/' },
+                        { name: 'Work', path: '/portfolio' },
+                        { name: project.title, path: `/portfolio/${project.slug}` },
+                    ]),
+                    {
+                        '@type': 'CreativeWork',
+                        name: `${project.title} — ${project.subtitle}`,
+                        description: project.summary,
+                        url: `${SITE_URL}/portfolio/${project.slug}`,
+                        datePublished: project.year,
+                        creator: { '@id': `${SITE_URL}/#organization` },
+                        about: {
+                            '@type': 'Organization',
+                            name: project.client,
+                            url: project.liveUrl,
+                        },
+                        keywords: project.tags.join(', '),
+                    },
                 ]}
             />
             <Header />
 
             <main>
                 <article>
-                    {/* Cover */}
-                    <div className="relative pt-28 pb-12">
-                        <div
-                            className="absolute inset-0 opacity-30"
-                            style={{ background: project.cover }}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--bg)]" />
-                        <div className="max-w-5xl mx-auto px-4 relative z-10">
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.5 }}
+                    <section className="pt-32 pb-12 md:pt-40 md:pb-16">
+                        <div className="max-w-5xl mx-auto px-5 sm:px-6">
+                            <Breadcrumbs
+                                items={[
+                                    { name: 'Home', path: '/' },
+                                    { name: 'Work', path: '/portfolio' },
+                                    { name: project.title, path: `/portfolio/${project.slug}` },
+                                ]}
+                            />
+                            <Link
+                                href="/portfolio"
+                                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-muted hover:text-[var(--text)] transition-colors mb-8"
                             >
-                                <Link
-                                    href="/portfolio"
-                                    className="text-xs text-muted hover:text-accent transition-colors inline-flex items-center gap-1 mb-6"
-                                >
-                                    ← All work
-                                </Link>
-                                <div className="flex flex-wrap items-center gap-4 mb-6">
-                                    <ProjectLogo
-                                        monogram={project.monogram}
-                                        accent={project.accent}
-                                        size={80}
-                                    />
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <span className="badge">{project.category}</span>
-                                        <span className="text-xs text-muted font-mono">{project.year}</span>
-                                        <span className="text-xs text-muted">·</span>
-                                        <span className="text-xs text-muted">{project.client}</span>
+                                <ArrowLeft size={14} weight="regular" aria-hidden="true" />
+                                <span>All work</span>
+                            </Link>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                                <div className="lg:col-span-8">
+                                    <div data-hero-fade className="flex flex-wrap items-center gap-3 mb-4">
+                                        <span className="eyebrow">{project.category}</span>
+                                        <span className="text-muted text-xs">·</span>
+                                        <span className="eyebrow">{project.year}</span>
+                                    </div>
+
+                                    <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] text-[var(--text)] overflow-hidden">
+                                        <span data-hero-line className="block">
+                                            {project.title}
+                                        </span>
+                                    </h1>
+
+                                    <p
+                                        data-hero-fade
+                                        className="text-base sm:text-lg text-[var(--text-soft)] mt-5 leading-relaxed max-w-2xl"
+                                    >
+                                        {project.summary}
+                                    </p>
+
+                                    {project.liveUrl && (
+                                        <div data-hero-fade className="mt-7">
+                                            <a
+                                                href={project.liveUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="btn-primary px-5 py-2.5 rounded-md text-sm"
+                                            >
+                                                <span>Visit {project.liveUrl.replace(/^https?:\/\//, '')}</span>
+                                                <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
+                                            </a>
+                                        </div>
+                                    )}
+                                </div>
+
+                                <div data-hero-fade className="lg:col-span-4">
+                                    <div className="bg-white border border-[var(--border)] rounded-xl p-8 flex items-center justify-center">
+                                        <img
+                                            src={project.logo}
+                                            alt={`${project.title} logo`}
+                                            className="max-h-28 w-auto object-contain"
+                                        />
                                     </div>
                                 </div>
-                                <h1 className="text-4xl md:text-6xl font-extrabold text-[var(--text)] tracking-tight leading-[1.05] mb-5">
-                                    {project.title}
-                                </h1>
-                                <p className="text-base md:text-lg text-muted max-w-2xl leading-relaxed">
-                                    {project.summary}
-                                </p>
-                            </motion.div>
-                        </div>
-                    </div>
+                            </div>
 
-                    {/* Metrics strip */}
-                    <section className="py-10 border-y border-[var(--card-border)]">
-                        <div className="max-w-5xl mx-auto px-4">
-                            <div className="grid grid-cols-3 gap-6">
-                                {project.metrics.map((m) => (
-                                    <div key={m.label} className="text-center">
-                                        <div className="text-2xl md:text-4xl font-black text-gradient">{m.value}</div>
-                                        <div className="text-xs md:text-sm text-muted mt-2 uppercase tracking-wider font-semibold">
-                                            {m.label}
-                                        </div>
+                            <div data-rule className="hairline mt-12 mb-8" />
+
+                            <dl
+                                data-stagger-group
+                                className="grid grid-cols-2 sm:grid-cols-4 gap-6"
+                            >
+                                {project.specs.map((m) => (
+                                    <div key={m.label} data-stagger-item>
+                                        <dt className="eyebrow mb-1.5">{m.label}</dt>
+                                        <dd className="text-sm font-medium text-[var(--text)]">{m.value}</dd>
                                     </div>
                                 ))}
-                            </div>
+                            </dl>
                         </div>
                     </section>
 
-                    {/* Case study body */}
-                    <section className="section-pad">
-                        <div className="max-w-3xl mx-auto px-4 space-y-12">
-                            <div>
-                                <h2 className="text-xs uppercase tracking-widest font-bold text-accent mb-3">The challenge</h2>
-                                <p className="text-lg text-[var(--text-soft)] leading-relaxed">{project.problem}</p>
-                            </div>
-                            <div>
-                                <h2 className="text-xs uppercase tracking-widest font-bold text-accent mb-3">What we built</h2>
-                                <p className="text-lg text-[var(--text-soft)] leading-relaxed">{project.solution}</p>
-                            </div>
-                            <div>
-                                <h2 className="text-xs uppercase tracking-widest font-bold text-accent mb-3">The outcome</h2>
-                                <p className="text-lg text-[var(--text-soft)] leading-relaxed">{project.outcome}</p>
+                    <section className="py-12 md:py-16 border-t border-[var(--border)] bg-[var(--bg-2)]">
+                        <div className="max-w-3xl mx-auto px-5 sm:px-6 space-y-12">
+                            <div data-reveal>
+                                <h2 className="eyebrow mb-3">01 · Context & Need</h2>
+                                <p className="text-base sm:text-lg text-[var(--text-soft)] leading-relaxed">
+                                    {project.problem}
+                                </p>
                             </div>
 
-                            <div>
-                                <h3 className="text-xs uppercase tracking-widest font-bold text-[var(--text)] mb-4">
-                                    Stack
-                                </h3>
+                            <div data-reveal>
+                                <h2 className="eyebrow mb-3">02 · Approach & Engineering</h2>
+                                <p className="text-base sm:text-lg text-[var(--text-soft)] leading-relaxed">
+                                    {project.solution}
+                                </p>
+                            </div>
+
+                            <div data-reveal>
+                                <h2 className="eyebrow mb-3">03 · Delivery</h2>
+                                <p className="text-base sm:text-lg text-[var(--text-soft)] leading-relaxed">
+                                    {project.outcome}
+                                </p>
+                            </div>
+
+                            <div data-rule className="hairline" />
+
+                            <div data-reveal>
+                                <h3 className="eyebrow mb-4">Stack</h3>
                                 <div className="flex flex-wrap gap-2">
                                     {project.tags.map((t) => (
-                                        <span
-                                            key={t}
-                                            className="text-xs font-mono px-3 py-1.5 rounded-md glass-card"
-                                        >
+                                        <span key={t} className="tag-pill">
                                             {t}
                                         </span>
                                     ))}
@@ -125,29 +179,20 @@ export default function ProjectDetail({ project, nextProject }) {
                             </div>
 
                             {project.deliverables && project.deliverables.length > 0 && (
-                                <div>
-                                    <h3 className="text-xs uppercase tracking-widest font-bold text-[var(--text)] mb-4">
-                                        Deliverables
-                                    </h3>
-                                    <ul className="space-y-3">
+                                <div data-reveal>
+                                    <h3 className="eyebrow mb-4">Deliverables</h3>
+                                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         {project.deliverables.map((d) => (
                                             <li
                                                 key={d}
-                                                className="flex items-start gap-3 text-sm text-[var(--text-soft)]"
+                                                className="flex items-start gap-2.5 text-sm text-[var(--text-soft)]"
                                             >
-                                                <svg
-                                                    className="w-4 h-4 text-cyanGlow mt-0.5 shrink-0"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    viewBox="0 0 24 24"
-                                                    strokeWidth={2.5}
-                                                >
-                                                    <path
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                        d="M5 13l4 4L19 7"
-                                                    />
-                                                </svg>
+                                                <Check
+                                                    size={16}
+                                                    weight="regular"
+                                                    aria-hidden="true"
+                                                    className="text-[var(--text)] mt-0.5 shrink-0"
+                                                />
                                                 <span>{d}</span>
                                             </li>
                                         ))}
@@ -156,43 +201,24 @@ export default function ProjectDetail({ project, nextProject }) {
                             )}
                         </div>
                     </section>
-
-                    {/* Next project */}
-                    {nextProject && (
-                        <section className="border-t border-[var(--card-border)]">
-                            <Link
-                                href={`/portfolio/${nextProject.slug}`}
-                                className="group block relative overflow-hidden"
-                            >
-                                <div
-                                    className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity"
-                                    style={{ background: nextProject.cover }}
-                                />
-                                <div className="max-w-5xl mx-auto px-4 py-20 relative z-10">
-                                    <div className="text-xs uppercase tracking-widest text-accent font-bold mb-3">
-                                        Next case study
-                                    </div>
-                                    <h3 className="text-3xl md:text-5xl font-extrabold text-[var(--text)] tracking-tight group-hover:text-accent transition-colors">
-                                        {nextProject.title} →
-                                    </h3>
-                                    <p className="text-muted mt-3 max-w-2xl">{nextProject.summary}</p>
-                                </div>
-                            </Link>
-                        </section>
-                    )}
                 </article>
 
-                <section className="section-pad">
-                    <div className="max-w-3xl mx-auto px-4 text-center">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--text)] tracking-tight">
-                            Have a project like this in mind?
-                        </h2>
-                        <p className="text-muted mt-4">Tell us what you are building. We respond within one business day.</p>
+                <section className="section-pad border-t border-[var(--border)]">
+                    <div className="max-w-3xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div>
+                            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)]">
+                                Building something similar?
+                            </h2>
+                            <p className="text-sm text-muted mt-2">
+                                Share your requirements and we will reply within one business day.
+                            </p>
+                        </div>
                         <Link
                             href="/contact"
-                            className="mt-8 inline-block btn-premium px-7 py-3.5 rounded-xl text-sm font-bold"
+                            className="btn-primary px-6 py-3 rounded-md text-sm shrink-0"
                         >
-                            Start a project
+                            <span>Start a project</span>
+                            <ArrowRight size={15} weight="regular" aria-hidden="true" />
                         </Link>
                     </div>
                 </section>
@@ -213,7 +239,5 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
     const project = getProject(params.slug)
     if (!project) return { notFound: true }
-    const idx = projects.findIndex((p) => p.slug === params.slug)
-    const nextProject = projects[(idx + 1) % projects.length]
-    return { props: { project, nextProject } }
+    return { props: { project } }
 }

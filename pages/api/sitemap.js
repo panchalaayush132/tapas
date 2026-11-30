@@ -1,44 +1,78 @@
 import { projects } from '../../data/portfolio'
 import { posts } from '../../data/blog'
+import { SITE_URL } from '../../lib/seo'
+
+function escapeXml(str = '') {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;')
+}
+
+function urlEntry({ path, lastmod, changefreq, priority, image }) {
+    const loc = path === '/' ? SITE_URL : `${SITE_URL}${path}`
+    const imageBlock = image
+        ? `<image:image><image:loc>${escapeXml(image.loc)}</image:loc><image:title>${escapeXml(image.title)}</image:title></image:image>`
+        : ''
+    return `<url><loc>${escapeXml(loc)}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority>${imageBlock}</url>`
+}
 
 export default function handler(req, res) {
     try {
-        const siteUrl = 'https://tapasdevlabs.com'
-        const now = new Date().toISOString()
+        const siteLastMod = '2026-11-30T00:00:00.000Z'
 
         const staticPages = [
-            { path: '/', changefreq: 'weekly', priority: '1.0' },
-            { path: '/services', changefreq: 'monthly', priority: '0.9' },
-            { path: '/portfolio', changefreq: 'weekly', priority: '0.9' },
-            { path: '/pricing', changefreq: 'monthly', priority: '0.9' },
-            { path: '/about', changefreq: 'monthly', priority: '0.7' },
-            { path: '/blog', changefreq: 'weekly', priority: '0.8' },
-            { path: '/contact', changefreq: 'yearly', priority: '0.6' },
-            { path: '/faq', changefreq: 'monthly', priority: '0.5' },
-            { path: '/privacy', changefreq: 'yearly', priority: '0.3' },
-            { path: '/terms', changefreq: 'yearly', priority: '0.3' },
+            {
+                path: '/',
+                lastmod: siteLastMod,
+                changefreq: 'weekly',
+                priority: '1.0',
+                image: { loc: `${SITE_URL}/api/og`, title: 'Tapas Devlabs' },
+            },
+            { path: '/portfolio', lastmod: siteLastMod, changefreq: 'weekly', priority: '0.9' },
+            { path: '/services', lastmod: siteLastMod, changefreq: 'monthly', priority: '0.9' },
+            { path: '/pricing', lastmod: siteLastMod, changefreq: 'monthly', priority: '0.9' },
+            { path: '/about', lastmod: siteLastMod, changefreq: 'monthly', priority: '0.7' },
+            { path: '/blog', lastmod: siteLastMod, changefreq: 'weekly', priority: '0.8' },
+            { path: '/faq', lastmod: siteLastMod, changefreq: 'monthly', priority: '0.6' },
+            { path: '/contact', lastmod: siteLastMod, changefreq: 'yearly', priority: '0.7' },
+            { path: '/privacy', lastmod: siteLastMod, changefreq: 'yearly', priority: '0.3' },
+            { path: '/terms', lastmod: siteLastMod, changefreq: 'yearly', priority: '0.3' },
         ]
 
-        function urlEntry(path, lastmod, changefreq, priority) {
-            return `<url><loc>${siteUrl}${path}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`
-        }
+        const projectUrls = projects.map((p) =>
+            urlEntry({
+                path: `/portfolio/${p.slug}`,
+                lastmod: siteLastMod,
+                changefreq: 'monthly',
+                priority: '0.85',
+                image: p.logo
+                    ? { loc: `${SITE_URL}${p.logo}`, title: `${p.title} — ${p.subtitle}` }
+                    : undefined,
+            })
+        )
 
-        const urls = [
-            ...staticPages.map((p) => urlEntry(p.path, now, p.changefreq, p.priority)),
-            ...projects.map((p) => urlEntry(`/portfolio/${p.slug}`, now, 'monthly', '0.7')),
-            ...posts.map((p) =>
-                urlEntry(`/blog/${p.slug}`, new Date(p.date).toISOString(), 'monthly', '0.6')
-            ),
-        ]
+        const postUrls = posts.map((p) =>
+            urlEntry({
+                path: `/blog/${p.slug}`,
+                lastmod: new Date(p.date).toISOString(),
+                changefreq: 'monthly',
+                priority: '0.7',
+            })
+        )
+
+        const urls = [...staticPages.map(urlEntry), ...projectUrls, ...postUrls]
 
         const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join('\n')}
 </urlset>`
 
-        res.setHeader('Content-Type', 'application/xml')
-        res.write(sitemap)
-        res.end()
+        res.setHeader('Content-Type', 'application/xml; charset=utf-8')
+        res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=43200')
+        res.status(200).send(sitemap)
     } catch (err) {
         console.error('Error generating sitemap:', err)
         res.status(500).json({ error: 'Failed to generate sitemap' })

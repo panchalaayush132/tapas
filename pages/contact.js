@@ -1,17 +1,19 @@
-import { useEffect, useState } from 'react'
-import Head from 'next/head'
+import { useEffect, useState, useRef } from 'react'
 import { useRouter } from 'next/router'
-import { motion } from 'framer-motion'
 
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
 import ContactForm from '../components/ContactForm'
 import SEO from '../components/SEO'
+import { useEditorialMotion } from '../components/MotionPrimitives'
+import { SITE_URL, breadcrumbSchema, organizationSchema } from '../lib/seo'
 
 export default function Contact() {
     const router = useRouter()
-    const [selectedTier, setSelectedTier] = useState('Service tier (choose)')
+    const pageRef = useRef(null)
+    useEditorialMotion(pageRef)
+    const [selectedTier, setSelectedTier] = useState('Select a scope')
 
     useEffect(() => {
         if (!router.isReady) return
@@ -29,78 +31,78 @@ export default function Contact() {
     }, [router.isReady, router.query.tier])
 
     return (
-        <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+        <div ref={pageRef} className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
             <SEO
                 title="Contact"
-                description="Get in touch with Tapas Devlabs, the premium web developer in Himatnagar, Gujarat. Tell us about your project and get a custom web blueprint within one business day."
-                keywords={['Contact Tapas', 'Hire web developer Himatnagar', 'Hire web developer Bimatnagar', 'Himatnagar website developers contact']}
+                ogEyebrow="Start a Project"
+                description="Contact Tapas Devlabs in Himatnagar, Gujarat. Send a brief and get a direct response within one business day."
+                keywords={['contact Tapas Devlabs', 'hire web developer Himatnagar']}
+                jsonLd={[
+                    organizationSchema(),
+                    breadcrumbSchema([
+                        { name: 'Home', path: '/' },
+                        { name: 'Contact', path: '/contact' },
+                    ]),
+                    {
+                        '@type': 'ContactPage',
+                        name: 'Contact Tapas Devlabs',
+                        url: `${SITE_URL}/contact`,
+                        mainEntity: { '@id': `${SITE_URL}/#organization` },
+                    },
+                ]}
             />
             <Header />
 
             <main>
                 <PageHero
-                    eyebrow="Get in touch"
-                    title="Start your digital shift"
-                    description="No payment gateways — tell us about your project, and our architects will design a custom solution blueprint. We respond within one business day."
+                    eyebrow="Contact"
+                    title="Tell us what you are building"
+                    description="No sales funnels — your inquiry goes directly to the founders and we reply within one business day."
                 />
 
                 <section className="pb-24">
-                    <div className="max-w-5xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.1 }}
-                            className="lg:col-span-2"
-                        >
+                    <div className="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <div data-reveal className="lg:col-span-8">
                             <ContactForm preSelectedTier={selectedTier} />
-                        </motion.div>
+                        </div>
 
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}
-                            className="space-y-4"
-                        >
-                            <div className="glass-card rounded-2xl p-6">
-                                <h3 className="text-xs uppercase tracking-widest font-bold text-accent mb-4">Direct</h3>
+                        <aside data-stagger-group className="lg:col-span-4 space-y-4">
+                            <div data-stagger-item className="surface-card rounded-xl p-6">
+                                <h2 className="eyebrow mb-3">Direct</h2>
                                 <a
                                     href="mailto:tapasdevlabs@gmail.com"
-                                    className="block text-sm text-[var(--text)] hover:text-accent transition-colors font-mono mb-2"
+                                    className="block text-sm text-[var(--text)] hover:underline underline-offset-4 font-mono mb-2"
                                 >
                                     tapasdevlabs@gmail.com
                                 </a>
                                 <a
                                     href="tel:+917990386496"
-                                    className="block text-sm text-[var(--text)] hover:text-cyanGlow transition-colors font-mono"
+                                    className="block text-sm text-[var(--text)] hover:underline underline-offset-4 font-mono"
                                 >
                                     +91 79903 86496
                                 </a>
                             </div>
 
-                            <div className="glass-card rounded-2xl p-6">
-                                <h3 className="text-xs uppercase tracking-widest font-bold text-accent mb-4">Studio</h3>
+                            <div data-stagger-item className="surface-card rounded-xl p-6">
+                                <h2 className="eyebrow mb-3">Studio</h2>
                                 <p className="text-sm text-[var(--text-soft)] leading-relaxed">
                                     Himatnagar, Gujarat, India
                                     <br />
-                                    Working with clients in IN, US, UK, EU, UAE, and SG.
+                                    Remote collaboration across time zones.
                                 </p>
                             </div>
 
-                            <div className="glass-card rounded-2xl p-6">
-                                <h3 className="text-xs uppercase tracking-widest font-bold text-accent mb-4">Response</h3>
+                            <div data-stagger-item className="surface-card rounded-xl p-6">
+                                <h2 className="eyebrow mb-3">Availability</h2>
                                 <div className="flex items-center gap-2 text-sm text-[var(--text-soft)]">
-                                    <span className="inline-flex w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                                    Typically within 1 business day
+                                    <span
+                                        className="inline-block w-1.5 h-1.5 rounded-full bg-signal"
+                                        aria-hidden="true"
+                                    />
+                                    <span>Open for 2026–2027 projects</span>
                                 </div>
                             </div>
-
-                            <div className="glass-card rounded-2xl p-6">
-                                <h3 className="text-xs uppercase tracking-widest font-bold text-accent mb-4">Availability</h3>
-                                <div className="text-sm text-[var(--text-soft)]">
-                                    Q4 2025 — <span className="text-[var(--text)] font-semibold">2 slots open</span>
-                                </div>
-                            </div>
-                        </motion.div>
+                        </aside>
                     </div>
                 </section>
             </main>

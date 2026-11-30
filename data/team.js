@@ -2,75 +2,47 @@ export const team = [
     {
         name: 'Aayushya Panchal',
         role: 'Founder & Lead Engineer',
-        bio: 'Full-stack engineer specializing in Next.js architecture, performance engineering, and shipping products at scale. Owns the technical roadmap and architecture decisions across every project.',
+        bio: 'Full-stack engineer focused on Next.js architecture, frontend motion, and fast, maintainable production systems. Leads technical design and implementation across studio builds.',
         initials: 'AP',
-        accent: '#7c5cff',
-        linkedin: 'https://www.linkedin.com/',
-        github: 'https://github.com/',
+        github: 'https://github.com/panchalaayush132',
     },
     {
         name: 'Janmey Pandya',
-        role: 'Co-founder & Strategy Lead',
-        bio: 'Design + product strategist. Owns the studio\'s brand, client relationships, and the design language across every project. Background in product design and growth marketing.',
+        role: 'Co-founder & Product Strategy',
+        bio: 'Leads product direction, information architecture, and client collaboration — keeping scope crisp, timelines realistic, and every deliverable aligned with business goals.',
         initials: 'JP',
-        accent: '#3de3c9',
-        linkedin: 'https://www.linkedin.com/',
-        github: 'https://github.com/',
     },
 ]
 
 export const values = [
     {
-        title: 'Performance is a feature',
-        desc: 'We treat Core Web Vitals like any other product requirement — measured, monitored, and owned by the team on every deploy.',
-        icon: '⚡',
+        code: '01',
+        title: 'Performance by default',
+        desc: 'Clean markup, minimal JavaScript payloads, and proper image sizing are part of the baseline build — never an add-on tier.',
     },
     {
-        title: 'Architecture before pixels',
-        desc: 'Every project starts with a 1-2 week architecture phase. The codebase that follows is faster to build, easier to extend, and cheaper to maintain.',
-        icon: '◆',
+        code: '02',
+        title: 'Architecture before polish',
+        desc: 'We settle data structures, routing, and content hierarchy before touching motion or visual detail.',
     },
     {
-        title: 'Ship the whole thing',
-        desc: 'Design, engineering, deployment, and post-launch. We do not hand off mid-build. You get a product, not a half-built site.',
-        icon: '✓',
+        code: '03',
+        title: 'End-to-end delivery',
+        desc: 'Design, engineering, domain wiring, and production deployment handled directly by the two founders.',
     },
     {
-        title: 'Honest pricing',
-        desc: 'We publish our prices. The conversation starts with whether we are the right fit, not whether you can afford us.',
-        icon: '◎',
+        code: '04',
+        title: 'Published starting rates',
+        desc: 'Starting package prices are visible upfront so early conversations focus on scope and fit rather than guesswork.',
     },
     {
-        title: 'Lean studio, senior work',
-        desc: 'Two founders, a tight network of senior engineers and designers. No juniors, no utilization games, no account managers in the way.',
-        icon: '◈',
+        code: '05',
+        title: 'Intentionally small',
+        desc: 'No account-manager layers or handoffs. The people scoping your build are the people writing the code.',
     },
     {
-        title: 'Long-term partnerships',
-        desc: 'Most of our clients are long-term. We optimize for the second and third project together, not just the first delivery.',
-        icon: '◇',
-    },
-]
-
-export const milestones = [
-    {
-        year: '2026',
-        label: 'Founded',
-        desc: 'Aayushya and Janmey founded Tapas Devlabs in Himatnagar, Gujarat to build premium web products for ambitious clients.',
-    },
-    {
-        year: '2026',
-        label: 'First launches',
-        desc: 'Shipped our first set of client projects — a headless commerce store, a corporate marketing site, and a customer portal — in the same quarter.',
-    },
-    {
-        year: '2026',
-        label: '5+ projects shipped',
-        desc: 'Reached 5+ shipped projects across e-commerce, OTT, SaaS, and corporate — with an average Lighthouse score of 99.',
-    },
-    {
-        year: '2026',
-        label: 'Long-term partners',
-        desc: 'Our early clients became long-term partners. Two of them are already on retainer for ongoing engineering work.',
+        code: '06',
+        title: 'Full code ownership',
+        desc: 'Repositories, design assets, and deployment configurations belong to you on delivery — zero vendor lock-in.',
     },
 ]

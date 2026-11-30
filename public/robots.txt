@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /api/
+Allow: /api/sitemap
+Allow: /api/og
+Disallow: /api/contact
 
 Sitemap: https://tapasdevlabs.com/sitemap.xml

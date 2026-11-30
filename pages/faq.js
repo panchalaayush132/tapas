@@ -1,94 +1,105 @@
-import { useState } from 'react'
-import Head from 'next/head'
+import { useState, useRef } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import { Plus, ArrowRight } from '@phosphor-icons/react'
 
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
 import SEO from '../components/SEO'
+import { useEditorialMotion } from '../components/MotionPrimitives'
 import { generalFaqs } from '../data/faqs'
+import { breadcrumbSchema, organizationSchema } from '../lib/seo'
 
 const groups = {
-    Process: generalFaqs.slice(0, 4),
-    Working: generalFaqs.slice(4),
+    Process: generalFaqs.slice(0, 3),
+    Engagement: generalFaqs.slice(3),
 }
 
 export default function FAQ() {
-    const [open, setOpen] = useState({})
+    const [open, setOpen] = useState({ 'Process-0': true })
+    const pageRef = useRef(null)
+    useEditorialMotion(pageRef)
 
     return (
-        <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
+        <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
                 title="FAQ"
-                description="Common questions about working with Tapas Devlabs: process, pricing, code ownership, and what happens after launch."
-                keywords={['web design FAQ', 'website design process Himatnagar', 'hire web developer questions']}
-                jsonLd={{
-                    '@context': 'https://schema.org',
-                    '@type': 'FAQPage',
-                    mainEntity: generalFaqs.map((f) => ({
-                        '@type': 'Question',
-                        name: f.q,
-                        acceptedAnswer: {
-                            '@type': 'Answer',
-                            text: f.a,
-                        },
-                    })),
-                }}
+                ogEyebrow="Questions & Process"
+                description="Common questions about timelines, code ownership, remote collaboration, and post-launch support at Tapas Devlabs."
+                jsonLd={[
+                    organizationSchema(),
+                    breadcrumbSchema([
+                        { name: 'Home', path: '/' },
+                        { name: 'FAQ', path: '/faq' },
+                    ]),
+                    {
+                        '@type': 'FAQPage',
+                        mainEntity: generalFaqs.map((f) => ({
+                            '@type': 'Question',
+                            name: f.q,
+                            acceptedAnswer: {
+                                '@type': 'Answer',
+                                text: f.a,
+                            },
+                        })),
+                    },
+                ]}
             />
             <Header />
 
             <main>
                 <PageHero
                     eyebrow="FAQ"
-                    title="Common questions, honest answers"
-                    description="If you have a question that is not answered here, get in touch. We respond within one business day."
+                    title="Common questions"
+                    description="Straightforward answers on how projects are scoped, built, and handed over."
                 />
 
-                <section className="pb-20">
-                    <div className="max-w-3xl mx-auto px-4 space-y-12">
+                <section className="pb-24">
+                    <div className="max-w-3xl mx-auto px-5 sm:px-6 space-y-14">
                         {Object.entries(groups).map(([group, items]) => (
-                            <div key={group}>
-                                <h2 className="text-xs uppercase tracking-widest font-bold text-accent mb-5">{group}</h2>
-                                <div className="space-y-3">
+                            <div key={group} data-reveal>
+                                <h2 className="eyebrow mb-4">{group}</h2>
+                                <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
                                     {items.map((f, i) => {
                                         const key = `${group}-${i}`
                                         const isOpen = !!open[key]
                                         return (
-                                            <motion.div
-                                                key={key}
-                                                initial={{ opacity: 0, y: 10 }}
-                                                whileInView={{ opacity: 1, y: 0 }}
-                                                viewport={{ once: true }}
-                                                transition={{ duration: 0.3, delay: i * 0.03 }}
-                                            >
+                                            <div key={key}>
                                                 <button
-                                                    onClick={() => setOpen((s) => ({ ...s, [key]: !s[key] }))}
-                                                    className="w-full glass-card rounded-xl p-5 text-left"
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setOpen((s) => ({ ...s, [key]: !s[key] }))
+                                                    }
+                                                    aria-expanded={isOpen}
+                                                    className="w-full py-5 text-left flex items-center justify-between gap-4"
                                                 >
-                                                    <div className="flex items-center justify-between gap-4">
-                                                        <h3 className="font-bold text-[var(--text)]">{f.q}</h3>
-                                                        <span
-                                                            className={`text-accent text-xl transition-transform ${
-                                                                isOpen ? 'rotate-45' : ''
-                                                            }`}
-                                                        >
-                                                            +
-                                                        </span>
-                                                    </div>
-                                                    <motion.div
-                                                        initial={false}
-                                                        animate={{
-                                                            height: isOpen ? 'auto' : 0,
-                                                            opacity: isOpen ? 1 : 0,
-                                                        }}
-                                                        transition={{ duration: 0.3 }}
-                                                        className="overflow-hidden"
-                                                    >
-                                                        <p className="text-sm text-muted leading-relaxed mt-3">{f.a}</p>
-                                                    </motion.div>
+                                                    <h3 className="font-display text-base font-medium text-[var(--text)]">
+                                                        {f.q}
+                                                    </h3>
+                                                    <Plus
+                                                        size={16}
+                                                        weight="regular"
+                                                        aria-hidden="true"
+                                                        className={`shrink-0 text-muted transition-transform duration-200 ${
+                                                            isOpen ? 'rotate-45 text-[var(--text)]' : ''
+                                                        }`}
+                                                    />
                                                 </button>
-                                            </motion.div>
+                                                <motion.div
+                                                    initial={false}
+                                                    animate={{
+                                                        height: isOpen ? 'auto' : 0,
+                                                        opacity: isOpen ? 1 : 0,
+                                                    }}
+                                                    transition={{ duration: 0.22 }}
+                                                    className="overflow-hidden"
+                                                >
+                                                    <p className="text-sm text-muted leading-relaxed pb-5">
+                                                        {f.a}
+                                                    </p>
+                                                </motion.div>
+                                            </div>
                                         )
                                     })}
                                 </div>
@@ -97,19 +108,19 @@ export default function FAQ() {
                     </div>
                 </section>
 
-                <section className="section-pad bg-[var(--bg-2)] border-t border-[var(--card-border)]">
-                    <div className="max-w-3xl mx-auto px-4 text-center">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--text)] tracking-tight">
-                            Still have questions?
-                        </h2>
-                        <p className="text-muted mt-4">
-                            The fastest way to get an answer is to send us a message. We respond within one business day.
-                        </p>
-                        <Link
-                            href="/contact"
-                            className="mt-8 inline-block btn-premium px-7 py-3.5 rounded-xl text-sm font-bold"
-                        >
-                            Contact us
+                <section className="section-pad bg-[var(--bg-2)] border-t border-[var(--border)]">
+                    <div className="max-w-3xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div>
+                            <h2 className="font-display text-2xl font-semibold tracking-tight text-[var(--text)]">
+                                Still have a question?
+                            </h2>
+                            <p className="text-sm text-muted mt-1.5">
+                                Send us a note and we will reply within one business day.
+                            </p>
+                        </div>
+                        <Link href="/contact" className="btn-primary px-6 py-3 rounded-md text-sm shrink-0">
+                            <span>Contact us</span>
+                            <ArrowRight size={15} weight="regular" aria-hidden="true" />
                         </Link>
                     </div>
                 </section>

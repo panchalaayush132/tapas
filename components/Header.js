@@ -2,15 +2,14 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { motion, AnimatePresence } from 'framer-motion'
+import { List, X, ArrowUpRight } from '@phosphor-icons/react'
 import ThemeToggle from './ThemeToggle'
-import MagneticButton from './MagneticButton'
 
 const navItems = [
-    { href: '/', label: 'Home' },
-    { href: '/services', label: 'Services' },
     { href: '/portfolio', label: 'Work' },
+    { href: '/services', label: 'Services' },
     { href: '/pricing', label: 'Pricing' },
-    { href: '/blog', label: 'Insights' },
+    { href: '/blog', label: 'Notes' },
     { href: '/about', label: 'About' },
 ]
 
@@ -18,11 +17,9 @@ export default function Header() {
     const router = useRouter()
     const [open, setOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
-    const [isHome, setIsHome] = useState(false)
 
     useEffect(() => {
-        setIsHome(router.pathname === '/')
-        const onScroll = () => setScrolled(window.scrollY > 20)
+        const onScroll = () => setScrolled(window.scrollY > 24)
         onScroll()
         window.addEventListener('scroll', onScroll, { passive: true })
         return () => window.removeEventListener('scroll', onScroll)
@@ -44,129 +41,136 @@ export default function Header() {
         return router.pathname === href || router.pathname.startsWith(href + '/')
     }
 
-    const isHeaderActive = scrolled || !isHome || open
-
     return (
-        <header
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-                isHeaderActive
-                    ? 'py-3 bg-[var(--bg)]/85 backdrop-blur-xl border-b border-[var(--card-border)] shadow-[0_4px_24px_rgba(0,0,0,0.08)]'
-                    : 'py-5 bg-transparent'
-            }`}
-        >
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent via-cyanGlow to-accent opacity-80" />
-
-            <div className="max-w-6xl mx-auto px-4 flex items-center justify-between">
-                <Link
-                    href="/"
-                    className="flex items-center space-x-2.5 transition-transform duration-200 hover:scale-[1.03]"
-                    data-cursor-hover
+        <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
+            <div
+                className={`mx-auto transition-all duration-300 ease-out pointer-events-auto ${
+                    scrolled && !open
+                        ? 'max-w-5xl mt-3 px-4 sm:px-5'
+                        : 'max-w-6xl mt-0 px-5 sm:px-6'
+                }`}
+            >
+                <div
+                    className={`flex items-center justify-between transition-all duration-300 ease-out ${
+                        scrolled && !open
+                            ? 'h-14 px-4 sm:px-5 rounded-full bg-[var(--bg)]/88 backdrop-blur-xl border border-[var(--border-strong)] shadow-[0_8px_30px_-12px_rgba(17,17,19,0.16)]'
+                            : open
+                              ? 'h-16 px-0 bg-[var(--bg)] border-b border-[var(--border)]'
+                              : 'h-16 px-0 bg-transparent border-b border-transparent'
+                    }`}
                 >
-                    <img
-                        src="/logo.png"
-                        alt="Tapas Devlabs"
-                        className="h-9 w-auto rounded-lg object-contain"
-                    />
-                </Link>
+                    <Link
+                        href="/"
+                        className="inline-flex items-center gap-2.5 text-[var(--text)] hover:opacity-80 transition-opacity"
+                    >
+                        <img
+                            src="/logo.png"
+                            alt="Tapas Devlabs"
+                            width={28}
+                            height={28}
+                            className="h-7 w-7 rounded object-cover"
+                        />
+                        <span className="font-display font-semibold text-sm tracking-tight">
+                            Tapas Devlabs
+                        </span>
+                    </Link>
 
-                <nav className="hidden lg:flex items-center space-x-1">
-                    {navItems.map((item) => (
+                    <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
+                        {navItems.map((item) => {
+                            const active = isActive(item.href)
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    className={`relative px-3.5 py-1.5 text-sm transition-colors rounded-full ${
+                                        active
+                                            ? 'text-[var(--text)] font-medium'
+                                            : 'text-muted hover:text-[var(--text)]'
+                                    }`}
+                                >
+                                    {item.label}
+                                    {active && (
+                                        <motion.span
+                                            layoutId="nav-underline"
+                                            className="absolute inset-0 rounded-full bg-[var(--surface)] border border-[var(--border)] -z-10"
+                                            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                                        />
+                                    )}
+                                </Link>
+                            )
+                        })}
+                    </nav>
+
+                    <div className="hidden lg:flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => window.dispatchEvent(new Event('tdl:open-cmd'))}
+                            aria-label="Open command menu (Ctrl+K)"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-2)] text-[11px] font-mono text-muted hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors"
+                        >
+                            <span>⌘K</span>
+                        </button>
+                        <ThemeToggle />
                         <Link
-                            key={item.href}
-                            href={item.href}
-                            data-cursor-hover
-                            className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
-                                isActive(item.href)
-                                    ? 'text-[var(--text)]'
-                                    : 'text-muted hover:text-[var(--text)]'
+                            href="/contact"
+                            className={`btn-primary px-4 py-2 text-xs font-medium tracking-tight ${
+                                scrolled && !open ? 'rounded-full' : 'rounded-md'
                             }`}
                         >
-                            {item.label}
-                            {isActive(item.href) && (
-                                <motion.span
-                                    layoutId="nav-indicator"
-                                    className="absolute inset-0 rounded-lg bg-accent/10 border border-accent/30 -z-10"
-                                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                                />
-                            )}
+                            <span>Start a project</span>
+                            <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
                         </Link>
-                    ))}
-                </nav>
+                    </div>
 
-                <div className="hidden lg:flex items-center gap-3">
-                    <ThemeToggle />
-                    <MagneticButton
-                        as="a"
-                        href="/contact"
-                        strength={0.25}
-                        className="btn-premium px-5 py-2.5 rounded-lg text-sm"
-                        data-cursor-hover
-                    >
-                        Start a project
-                    </MagneticButton>
-                </div>
-
-                <div className="flex lg:hidden items-center gap-2">
-                    <ThemeToggle />
-                    <button
-                        className="p-2 text-[var(--text)] hover:text-accent transition-colors"
-                        onClick={() => setOpen((o) => !o)}
-                        aria-label="Toggle menu"
-                        data-cursor-hover
-                    >
-                        <div className="w-6 h-5 flex flex-col justify-between relative">
-                            <span
-                                className={`w-full h-[2px] bg-current transition-all duration-300 ${
-                                    open ? 'rotate-45 translate-y-[9px]' : ''
-                                }`}
-                            />
-                            <span
-                                className={`w-full h-[2px] bg-current transition-all duration-300 ${
-                                    open ? 'opacity-0' : ''
-                                }`}
-                            />
-                            <span
-                                className={`w-full h-[2px] bg-current transition-all duration-300 ${
-                                    open ? '-rotate-45 -translate-y-[9px]' : ''
-                                }`}
-                            />
-                        </div>
-                    </button>
+                    <div className="flex lg:hidden items-center gap-2">
+                        <ThemeToggle />
+                        <button
+                            type="button"
+                            onClick={() => setOpen((o) => !o)}
+                            aria-label={open ? 'Close menu' : 'Open menu'}
+                            aria-expanded={open}
+                            className="p-2 rounded-md border border-[var(--border)] bg-[var(--bg-2)] text-[var(--text)]"
+                        >
+                            {open ? (
+                                <X size={18} weight="regular" aria-hidden="true" />
+                            ) : (
+                                <List size={18} weight="regular" aria-hidden="true" />
+                            )}
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <AnimatePresence>
                 {open && (
                     <motion.nav
-                        initial={{ opacity: 0, y: -8 }}
+                        aria-label="Mobile"
+                        initial={{ opacity: 0, y: -6 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.25 }}
-                        className="lg:hidden absolute top-[100%] left-4 right-4 mt-2"
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.18 }}
+                        className="lg:hidden pointer-events-auto border-b border-[var(--border)] bg-[var(--bg)] px-5 pb-6 pt-3"
                     >
-                        <div className="glass-card rounded-2xl p-6 flex flex-col space-y-1 shadow-2xl">
+                        <div className="flex flex-col divide-y divide-[var(--border)]">
                             {navItems.map((item) => (
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    data-cursor-hover
-                                    className={`px-4 py-3 text-base font-semibold rounded-lg transition-colors ${
-                                        isActive(item.href)
-                                            ? 'text-accent bg-accent/5'
-                                            : 'text-muted hover:text-[var(--text)] hover:bg-[var(--card-border)]'
+                                    className={`py-3.5 text-base font-medium transition-colors ${
+                                        isActive(item.href) ? 'text-[var(--text)]' : 'text-muted'
                                     }`}
                                 >
                                     {item.label}
                                 </Link>
                             ))}
-                            <Link
-                                href="/contact"
-                                data-cursor-hover
-                                className="btn-premium mt-3 py-3 rounded-xl text-center font-bold text-sm"
-                            >
-                                Start a project
-                            </Link>
                         </div>
+                        <Link
+                            href="/contact"
+                            className="btn-primary mt-5 w-full py-3 rounded-md text-sm"
+                        >
+                            <span>Start a project</span>
+                            <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
+                        </Link>
                     </motion.nav>
                 )}
             </AnimatePresence>

@@ -1,236 +1,169 @@
-import Head from 'next/head'
+import { useRef } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react'
 
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PageHero from '../components/PageHero'
 import SectionHeader from '../components/SectionHeader'
-import StatsCounter from '../components/StatsCounter'
 import FounderAvatar from '../components/FounderAvatar'
+import SpotlightCard from '../components/SpotlightCard'
 import SEO from '../components/SEO'
-import { team, values, milestones } from '../data/team'
-
-const stats = [
-    { value: 5, suffix: '+', label: 'Projects shipped' },
-    { value: 2, suffix: '', label: 'Co-founders' },
-    { value: 99, suffix: '', label: 'Avg Lighthouse' },
-    { value: 100, suffix: '%', label: 'Code ownership' },
-]
+import { useEditorialMotion } from '../components/MotionPrimitives'
+import { team, values } from '../data/team'
+import { SITE_URL, breadcrumbSchema, organizationSchema } from '../lib/seo'
 
 export default function About() {
+    const pageRef = useRef(null)
+    useEditorialMotion(pageRef)
+
     return (
-        <div className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
+        <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
                 title="About"
-                description="Tapas Devlabs is a two-founder studio building premium web products from Himatnagar, Gujarat. Architecture-first, performance-obsessed, and honest about pricing."
-                keywords={['about Tapas Devlabs', 'Tapas founders Aayushya Janmey', 'web design studio Himatnagar', 'software developers Himatnagar']}
-                jsonLd={{
-                    '@context': 'https://schema.org',
-                    '@type': 'Organization',
-                    name: 'Tapas Devlabs',
-                    url: 'https://tapasdevlabs.com',
-                    logo: 'https://tapasdevlabs.com/logo.png',
-                    foundingDate: '2026',
-                    founders: [
-                        { '@type': 'Person', name: 'Aayushya Panchal' },
-                        { '@type': 'Person', name: 'Janmey Pandya' },
-                    ],
-                    address: {
-                        '@type': 'PostalAddress',
-                        addressLocality: 'Himatnagar',
-                        addressRegion: 'Gujarat',
-                        addressCountry: 'IN',
+                ogEyebrow="Studio · Himatnagar, Gujarat"
+                description="Tapas Devlabs is a two-founder web engineering studio in Himatnagar, Gujarat led by Aayushya Panchal and Janmey Pandya."
+                keywords={[
+                    'about Tapas Devlabs',
+                    'Aayushya Panchal',
+                    'Janmey Pandya',
+                    'web studio Himatnagar',
+                ]}
+                jsonLd={[
+                    organizationSchema(),
+                    breadcrumbSchema([
+                        { name: 'Home', path: '/' },
+                        { name: 'About', path: '/about' },
+                    ]),
+                    {
+                        '@type': 'AboutPage',
+                        name: 'About Tapas Devlabs',
+                        url: `${SITE_URL}/about`,
+                        mainEntity: { '@id': `${SITE_URL}/#organization` },
                     },
-                }}
+                ]}
             />
             <Header />
 
             <main>
                 <PageHero
-                    eyebrow="About the studio"
-                    title="A two-founder studio for ambitious web products"
-                    description="Tapas Devlabs is co-founded by Aayushya Panchal and Janmey Pandya, based in Himatnagar, Gujarat. We staff lean, ship fast, and treat performance and security as defaults — not upsells."
-                >
-                    <img
-                        src="/logo.png"
-                        alt="Tapas Devlabs"
-                        className="h-14 w-auto rounded-xl object-contain"
-                    />
-                </PageHero>
-
-                {/* Stats */}
-                <section className="section-pad border-y border-[var(--card-border)]">
-                    <div className="max-w-6xl mx-auto px-4">
-                        <StatsCounter stats={stats} />
-                    </div>
-                </section>
+                    eyebrow="About"
+                    title="A two-founder web studio in Himatnagar"
+                    description="Tapas Devlabs is run directly by Aayushya Panchal and Janmey Pandya. We keep our team small so the people scoping your project are the people building it."
+                />
 
                 {/* Story */}
-                <section className="section-pad">
-                    <div className="max-w-3xl mx-auto px-4">
-                        <SectionHeader eyebrow="Our story" title="How we got here" align="left" />
-                        <div className="space-y-5 text-base md:text-lg text-[var(--text-soft)] leading-relaxed">
-                            <p>
-                                Tapas Devlabs was founded in 2026 by Aayushya Panchal and Janmey Pandya in
-                                Himatnagar, Gujarat. Aayushya brings the engineering — years of building
-                                production Next.js applications for clients across India and abroad. Janmey
-                                brings the design and product strategy — a background in product design and
-                                growth marketing.
-                            </p>
-                            <p>
-                                The studio is brand new, but the founders are not. Between them they have
-                                shipped 5+ production projects in 2026 alone — headless commerce, OTT
-                                streaming, B2B SaaS dashboards, customer portals, and corporate marketing
-                                sites. Every project hit Lighthouse 99 in production. Every client became a
-                                long-term partner.
-                            </p>
-                            <p>
-                                We started Tapas Devlabs because we wanted to build a studio that worked the
-                                way we thought a studio should work: lean, senior, honest about pricing, and
-                                obsessed with shipping things that actually move the needle for the client.
-                                We are a small team on purpose. We do not plan to grow into an agency. We
-                                plan to stay sharp.
-                            </p>
-                            <p>
-                                We work with clients across India, the US, the UK, the EU, the UAE, and
-                                Singapore. Our project management is built for async collaboration across time
-                                zones. Every project ships with a week-by-week timeline, a shared Slack
-                                channel, and 30 days of post-launch support.
-                            </p>
+                <section className="pb-20">
+                    <div className="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+                        <div className="lg:col-span-4">
+                            <div className="eyebrow">Studio Note</div>
                         </div>
-                    </div>
-                </section>
-
-                {/* Values */}
-                <section className="section-pad bg-[var(--bg-2)] border-y border-[var(--card-border)]">
-                    <div className="max-w-6xl mx-auto px-4">
-                        <SectionHeader eyebrow="Principles" title="What we believe" />
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                            {values.map((v, i) => (
-                                <motion.div
-                                    key={v.title}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.4, delay: i * 0.05 }}
-                                    className="glass-card rounded-2xl p-7"
+                        <div
+                            data-reveal
+                            className="lg:col-span-8 space-y-5 text-base sm:text-lg text-[var(--text-soft)] leading-relaxed max-w-2xl"
+                        >
+                            <p>
+                                We started Tapas Devlabs in 2026 in Himatnagar, Gujarat with a simple
+                                goal: build web products that feel dependable, fast, and honest — without
+                                bloated agency layers or generic templates.
+                            </p>
+                            <p>
+                                Aayushya handles full-stack Next.js architecture, frontend motion, and
+                                deployment engineering. Janmey leads product strategy, information
+                                hierarchy, and client collaboration.
+                            </p>
+                            <p>
+                                Whether we are building an industrial B2B catalog like{' '}
+                                <Link
+                                    href="/portfolio/amogh-supply"
+                                    className="text-[var(--text)] underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-[var(--text)]"
                                 >
-                                    <div className="text-3xl mb-4 text-accent">{v.icon}</div>
-                                    <h3 className="text-lg font-bold text-[var(--text)] mb-2">{v.title}</h3>
-                                    <p className="text-sm text-muted leading-relaxed">{v.desc}</p>
-                                </motion.div>
-                            ))}
+                                    Amogh Supply
+                                </Link>{' '}
+                                or a custom commerce build, every engagement runs on clear weekly
+                                milestones and ends with 100% repository and asset ownership handed over
+                                to the client.
+                            </p>
                         </div>
                     </div>
                 </section>
 
-                {/* Team — founders */}
-                <section className="section-pad">
-                    <div className="max-w-5xl mx-auto px-4">
-                        <SectionHeader eyebrow="Team" title="The co-founders" />
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Co-founders */}
+                <section className="section-pad bg-[var(--bg-2)] border-y border-[var(--border)]">
+                    <div className="max-w-6xl mx-auto px-5 sm:px-6">
+                        <SectionHeader eyebrow="Leadership" title="The co-founders" />
+                        <div data-stagger-group className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {team.map((m) => (
-                                <motion.div
-                                    key={m.name}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.4 }}
-                                    className="glass-card glow-hover rounded-2xl p-7"
-                                >
-                                    <div className="flex items-start gap-5">
-                                        <FounderAvatar
-                                            initials={m.initials}
-                                            accent={m.accent}
-                                            size={88}
-                                            name={m.name}
-                                        />
-                                        <div className="flex-1">
-                                            <h3 className="text-lg font-bold text-[var(--text)]">{m.name}</h3>
-                                            <div className="text-xs text-accent font-semibold mb-2">{m.role}</div>
-                                            <p className="text-sm text-muted leading-relaxed">{m.bio}</p>
-                                            <div className="mt-4 flex items-center gap-3 text-xs">
-                                                {m.linkedin && (
-                                                    <a
-                                                        href={m.linkedin}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="text-muted hover:text-accent transition-colors font-mono"
-                                                    >
-                                                        LinkedIn →
-                                                    </a>
-                                                )}
+                                <div key={m.name} data-stagger-item>
+                                    <SpotlightCard className="rounded-xl p-7 h-full">
+                                        <div className="flex items-start gap-5">
+                                            <FounderAvatar initials={m.initials} size={64} name={m.name} />
+                                            <div className="flex-1 min-w-0">
+                                                <h3 className="font-display text-lg font-semibold text-[var(--text)]">
+                                                    {m.name}
+                                                </h3>
+                                                <div className="eyebrow mt-1 mb-3">{m.role}</div>
+                                                <p className="text-sm text-muted leading-relaxed">{m.bio}</p>
                                                 {m.github && (
-                                                    <a
-                                                        href={m.github}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="text-muted hover:text-cyanGlow transition-colors font-mono"
-                                                    >
-                                                        GitHub →
-                                                    </a>
+                                                    <div className="mt-4">
+                                                        <a
+                                                            href={m.github}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="inline-flex items-center gap-1 text-xs font-mono text-[var(--text)] underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-[var(--text)]"
+                                                        >
+                                                            <span>GitHub</span>
+                                                            <ArrowUpRight size={12} weight="regular" aria-hidden="true" />
+                                                        </a>
+                                                    </div>
                                                 )}
                                             </div>
                                         </div>
-                                    </div>
-                                </motion.div>
+                                    </SpotlightCard>
+                                </div>
                             ))}
                         </div>
                     </div>
                 </section>
 
-                {/* Timeline */}
-                <section className="section-pad bg-[var(--bg-2)] border-y border-[var(--card-border)]">
-                    <div className="max-w-4xl mx-auto px-4">
-                        <SectionHeader eyebrow="Milestones" title="The road so far" />
-                        <div className="relative pl-8 md:pl-0">
-                            <div className="absolute left-3 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-accent via-cyanGlow to-accent/10 md:-translate-x-1/2" />
-                            <div className="space-y-10">
-                                {milestones.map((m, i) => (
-                                    <div
-                                        key={`${m.year}-${m.label}`}
-                                        className="relative md:grid md:grid-cols-2 md:gap-12 items-center"
-                                    >
-                                        <div className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-[var(--bg)] border-2 border-accent md:-translate-x-1/2 z-10">
-                                            <span className="absolute inset-1 rounded-full bg-cyanGlow animate-pulse" />
-                                        </div>
-                                        <div
-                                            className={`pl-8 md:pl-0 ${
-                                                i % 2 === 0
-                                                    ? 'md:text-right md:pr-12'
-                                                    : 'md:col-start-2 md:pl-12'
-                                            }`}
-                                        >
-                                            <div className="text-xs font-bold text-accent font-mono mb-1">
-                                                {m.year} · {m.label}
-                                            </div>
-                                            <p className="text-sm md:text-base text-[var(--text-soft)] leading-relaxed">
-                                                {m.desc}
-                                            </p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
+                {/* Principles */}
+                <section className="section-pad">
+                    <div className="max-w-6xl mx-auto px-5 sm:px-6">
+                        <SectionHeader eyebrow="Principles" title="How we make decisions" />
+                        <div data-stagger-group className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {values.map((v) => (
+                                <div key={v.title} data-stagger-item>
+                                    <SpotlightCard className="rounded-xl p-7 h-full">
+                                        <div className="eyebrow mb-4">{v.code}</div>
+                                        <h3 className="font-display text-base font-semibold text-[var(--text)] mb-2">
+                                            {v.title}
+                                        </h3>
+                                        <p className="text-sm text-muted leading-relaxed">{v.desc}</p>
+                                    </SpotlightCard>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </section>
 
-                <section className="section-pad">
-                    <div className="max-w-3xl mx-auto px-4 text-center">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--text)] tracking-tight">
-                            Want to work with us?
-                        </h2>
-                        <p className="text-muted mt-4">
-                            We are a small studio and we stay small on purpose. If your project is the right fit,
-                            we will give it the attention it deserves.
-                        </p>
-                        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                            <Link href="/contact" className="btn-premium px-7 py-3.5 rounded-xl text-sm font-bold">
-                                Start a project
+                {/* CTA */}
+                <section className="section-pad bg-[var(--bg-2)] border-t border-[var(--border)]">
+                    <div className="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div>
+                            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)]">
+                                Want to work together?
+                            </h2>
+                            <p className="text-sm text-muted mt-2 max-w-lg">
+                                Share what you are planning and we will respond within one business day.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                            <Link href="/contact" className="btn-primary px-6 py-3 rounded-md text-sm">
+                                <span>Start a project</span>
+                                <ArrowRight size={15} weight="regular" aria-hidden="true" />
                             </Link>
-                            <Link href="/portfolio" className="btn-outline px-7 py-3.5 rounded-xl text-sm font-semibold">
-                                See our work
+                            <Link href="/portfolio" className="btn-secondary px-6 py-3 rounded-md text-sm">
+                                <span>See our work</span>
                             </Link>
                         </div>
                     </div>
