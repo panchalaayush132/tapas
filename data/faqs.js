@@ -23,6 +23,22 @@ export const generalFaqs = [
         q: 'How do scope changes work mid-project?',
         a: 'We work in clear weekly milestones. If requirements evolve mid-build, we document the impact on timeline or cost upfront before implementing changes.',
     },
+    {
+        q: 'How much does a website cost in Gujarat?',
+        a: 'At Tapas Devlabs, Gujarat website pricing starts at ₹7,999 for a focused single-page business website, ₹12,999 for a multi-page corporate portal, ₹47,999 for e-commerce, and ₹1,45,999 for OTT/streaming platforms. Final quotes depend on pages, CMS, payment gateway and integrations — shared transparently in a written scope before we start.',
+    },
+    {
+        q: 'Do you provide website development in Ahmedabad, Surat and Vadodara?',
+        a: 'Yes. We are based in Himatnagar, Gujarat and deliver websites across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, Morbi, Vapi, Ankleshwar and all of Gujarat — in-person meetings in North Gujarat and structured remote delivery (weekly staging reviews) everywhere else.',
+    },
+    {
+        q: 'Can we meet in person in Himatnagar or Sabarkantha?',
+        a: 'Absolutely. Our studio is in Himatnagar (383001), Sabarkantha. Local businesses from Himatnagar, Prantij, Talod, Idar and nearby Mehsana/Palanpur can meet us face-to-face. For Ahmedabad, Surat or Saurashtra clients we run scheduled video reviews with the same founders.',
+    },
+    {
+        q: 'Do you build websites for Morbi ceramic, Surat textile and Ankleshwar chemical companies?',
+        a: 'Yes — those are exactly the industries we specialise in. Morbi ceramic exporters get specification-first B2B catalogues, Surat textile and diamond businesses get visual catalogues with WhatsApp enquiry, and Ankleshwar-Vapi chemical units get documentation-led portals buyers can verify quickly.',
+    },
 ]
 
 export const pricingFaqs = [

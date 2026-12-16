@@ -9,6 +9,8 @@ export const projects = [
         location: 'Himatnagar, Gujarat',
         liveUrl: 'https://amoghsupply.com',
         logo: '/clients/amoghsupply.png',
+        coverImage: '/images/amogh-case.jpg',
+        coverAlt: 'Snow-white quartz mineral specimens beside a brushed aluminum laptop on travertine stone',
         summary:
             'B2B digital presence and product catalog for a Himatnagar-based industrial mineral processor and global exporter supplying quartz, feldspar, bauxite, bentonite, calcite, and laterite.',
         tags: ['Next.js', 'Tailwind CSS', 'Product Catalog', 'B2B Inquiry Flow'],

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useRouter } from 'next/router'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from '@phosphor-icons/react'
 
@@ -139,6 +140,25 @@ export default function ProjectDetail({ project }) {
                                     </div>
                                 ))}
                             </dl>
+
+                            {project.coverImage && (
+                                <figure data-reveal className="mt-10">
+                                    <div className="relative aspect-[3/2] w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+                                        <Image
+                                            data-parallax-media
+                                            src={project.coverImage}
+                                            alt={project.coverAlt || project.title}
+                                            fill
+                                            priority
+                                            sizes="(max-width: 1024px) 100vw, 960px"
+                                            className="object-cover scale-[1.05]"
+                                        />
+                                    </div>
+                                    <figcaption className="mt-3 eyebrow">
+                                        {project.client} · {project.location} — Industrial mineral export catalog
+                                    </figcaption>
+                                </figure>
+                            )}
                         </div>
                     </section>
 

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react'
 
 import Header from '../components/Header'
@@ -20,9 +21,9 @@ export default function About() {
     return (
         <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
-                title="About"
+                title="About — Two-Founder Web Studio in Himatnagar, Gujarat"
                 ogEyebrow="Studio · Himatnagar, Gujarat"
-                description="Tapas Devlabs is a two-founder web engineering studio in Himatnagar, Gujarat led by Aayushya Panchal and Janmey Pandya."
+                description="Tapas Devlabs is a two-founder web development studio in Himatnagar, Gujarat led by Aayushya Panchal and Janmey Pandya — building affordable, fast websites for businesses across Ahmedabad, Surat, Vadodara, Rajkot and all Gujarat."
                 keywords={[
                     'about Tapas Devlabs',
                     'Aayushya Panchal',
@@ -51,6 +52,29 @@ export default function About() {
                     title="A two-founder web studio in Himatnagar"
                     description="Tapas Devlabs is run directly by Aayushya Panchal and Janmey Pandya. We keep our team small so the people scoping your project are the people building it."
                 />
+
+                {/* Studio Editorial Frame */}
+                <section className="pb-16">
+                    <div className="max-w-6xl mx-auto px-5 sm:px-6">
+                        <figure data-reveal>
+                            <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+                                <Image
+                                    data-parallax-media
+                                    src="/images/studio-workspace.jpg"
+                                    alt="Minimalist studio desk with silver laptop, mechanical keyboard, and linen notebook in morning daylight"
+                                    fill
+                                    priority
+                                    sizes="(max-width: 1200px) 100vw, 1152px"
+                                    className="object-cover scale-[1.05]"
+                                />
+                            </div>
+                            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 eyebrow">
+                                <span>Tapas Devlabs Workspace · Himatnagar, Gujarat</span>
+                                <span>Founded 2026</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </section>
 
                 {/* Story */}
                 <section className="pb-20">

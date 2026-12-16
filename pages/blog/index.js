@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowRight } from '@phosphor-icons/react'
 
 import Header from '../../components/Header'
@@ -22,9 +23,9 @@ export default function BlogIndex() {
     return (
         <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
-                title="Notes"
+                title="Notes — Website Guides for Gujarat Businesses"
                 ogEyebrow="Engineering & Studio Notes"
-                description="Engineering and architecture notes from Tapas Devlabs on web performance, B2B web design, and studio pricing."
+                description="Practical guides from Tapas Devlabs, Himatnagar (Gujarat): website cost in Gujarat 2026, B2B website design for Morbi, Surat and Ankleshwar industries, Core Web Vitals and transparent pricing."
                 jsonLd={[
                     organizationSchema(),
                     breadcrumbSchema([
@@ -81,9 +82,23 @@ export default function BlogIndex() {
                                 <Link
                                     key={p.slug}
                                     href={`/blog/${p.slug}`}
-                                    className="group py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-[var(--bg-2)]/60 transition-colors px-2 -mx-2 rounded-lg"
+                                    className="group py-8 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center hover:bg-[var(--bg-2)]/60 transition-colors px-2 -mx-2 rounded-lg"
                                 >
-                                    <div className="md:col-span-3 flex flex-col gap-1">
+                                    {p.coverImage && (
+                                        <div className="md:col-span-3">
+                                            <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+                                                <Image
+                                                    src={p.coverImage}
+                                                    alt={p.coverAlt || p.title}
+                                                    fill
+                                                    sizes="(max-width: 768px) 100vw, 240px"
+                                                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    <div className="md:col-span-2 flex flex-col gap-1">
                                         <span className="eyebrow">{p.category}</span>
                                         <span className="text-xs font-mono text-muted">
                                             {new Date(p.date).toLocaleDateString('en-US', {
@@ -95,7 +110,7 @@ export default function BlogIndex() {
                                         </span>
                                     </div>
 
-                                    <div className="md:col-span-7">
+                                    <div className="md:col-span-5">
                                         <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text)] mb-2">
                                             {p.title}
                                         </h2>

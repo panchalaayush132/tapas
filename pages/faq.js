@@ -24,9 +24,9 @@ export default function FAQ() {
     return (
         <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
-                title="FAQ"
+                title="FAQ — Website Cost and Process in Gujarat"
                 ogEyebrow="Questions & Process"
-                description="Common questions about timelines, code ownership, remote collaboration, and post-launch support at Tapas Devlabs."
+                description="Website development FAQs for Gujarat businesses: cost in Gujarat from ₹7,999, timelines, serving Ahmedabad, Surat, Vadodara and Rajkot, code ownership and support — by Tapas Devlabs, Himatnagar."
                 jsonLd={[
                     organizationSchema(),
                     breadcrumbSchema([

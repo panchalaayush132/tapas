@@ -9,6 +9,7 @@ import {
     MonitorPlay,
     Check,
     Plus,
+    ChatCircle,
 } from '@phosphor-icons/react'
 
 import Header from '../components/Header'
@@ -20,7 +21,10 @@ import SpotlightCard from '../components/SpotlightCard'
 import SEO from '../components/SEO'
 import { useEditorialMotion } from '../components/MotionPrimitives'
 import { projects } from '../data/portfolio'
-import { SITE_URL, organizationSchema, websiteSchema } from '../lib/seo'
+import { generalFaqs } from '../data/faqs'
+import { WHATSAPP_LINK } from '../data/gujarat'
+import { CityCluster, IndustryGrid } from '../components/GujaratSections'
+import { SITE_URL, organizationSchema, websiteSchema, serviceSchema, faqSchema } from '../lib/seo'
 
 const capabilities = [
     {
@@ -132,24 +136,36 @@ export default function Home() {
     return (
         <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
+                title="Website Development Company in Gujarat — Tapas Devlabs, Himatnagar"
+                description="Tapas Devlabs builds fast, SEO-ready websites for Gujarat businesses from ₹7,999 — B2B portals, e-commerce stores & Next.js web apps. Serving Ahmedabad, Surat, Vadodara, Rajkot, Morbi & all India from Himatnagar. WhatsApp for a free quote, reply in 24 hrs."
                 ogEyebrow="Tapas Devlabs · Himatnagar, Gujarat"
                 keywords={[
+                    'website development company in Gujarat',
+                    'best website developer in Gujarat',
+                    'website development Ahmedabad',
+                    'website development Surat',
+                    'web developer Vadodara',
+                    'website development Rajkot',
                     'Next.js web development studio',
                     'B2B portal development India',
                     'website developer Himatnagar Gujarat',
                     'custom e-commerce Next.js',
+                    'website cost in Gujarat',
                 ]}
                 jsonLd={[
                     organizationSchema(),
                     websiteSchema(),
+                    serviceSchema(),
+                    faqSchema(generalFaqs.slice(-4)),
                     {
                         '@type': 'WebPage',
                         '@id': `${SITE_URL}/#webpage`,
                         url: SITE_URL,
-                        name: 'Tapas Devlabs — Web Engineering & Product Studio',
+                        name: 'Website Development Company in Gujarat — Tapas Devlabs',
                         isPartOf: { '@id': `${SITE_URL}/#website` },
                         about: { '@id': `${SITE_URL}/#organization` },
                         inLanguage: 'en-IN',
+                        dateModified: '2026-12-01',
                     },
                 ]}
             />
@@ -176,6 +192,9 @@ export default function Home() {
                                     <div className="grid grid-cols-1 lg:grid-cols-12">
                                         {/* Architectural Dark Stage framing crisp white logo plaque */}
                                         <div className="lg:col-span-5 relative bg-[#111113] border-b lg:border-b-0 lg:border-r border-[var(--border)] p-8 sm:p-12 flex flex-col justify-between min-h-[320px] overflow-hidden">
+                                            {/* Mineral strata texture */}
+                                            <div className="absolute inset-0 opacity-[0.16] pointer-events-none" style={{ background: 'repeating-linear-gradient(168deg, transparent 0 26px, rgba(255,255,255,0.55) 26px 27px, transparent 27px 44px, rgba(232,93,4,0.5) 44px 45px)' }} aria-hidden="true" />
+                                            <span className="absolute -bottom-5 -right-2 font-display text-[7rem] font-bold leading-none text-transparent pointer-events-none select-none" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.14)' }} aria-hidden="true">01</span>
                                             <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#91919c]">
                                                 <span>CASE 01</span>
                                                 <span className="inline-flex items-center gap-1.5 text-[#f4f4f2]">
@@ -522,6 +541,32 @@ export default function Home() {
                     </div>
                 </section>
 
+                <IndustryGrid />
+                <CityCluster />
+
+                {/* Gujarat FAQ preview — featured-snippet optimised */}
+                <section className="section-pad bg-[var(--bg-2)] border-y border-[var(--border)]">
+                    <div className="max-w-3xl mx-auto px-5 sm:px-6">
+                        <SectionHeader
+                            eyebrow="Gujarat FAQ"
+                            title="Website cost & process in Gujarat, answered"
+                        />
+                        <div data-reveal className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+                            {generalFaqs.slice(-4).map((f) => (
+                                <div key={f.q} className="py-6" data-reveal-item>
+                                    <h3 className="font-display text-base sm:text-lg font-semibold text-[var(--text)] mb-2">{f.q}</h3>
+                                    <p className="text-sm text-muted leading-relaxed">{f.a}</p>
+                                </div>
+                            ))}
+                        </div>
+                        <div data-reveal className="mt-6 text-center">
+                            <Link href="/faq" className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text)] underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-[var(--text)]">
+                                <span>Read all FAQs</span> <ArrowRight size={14} weight="regular" aria-hidden="true" />
+                            </Link>
+                        </div>
+                    </div>
+                </section>
+
                 {/* Inverted High-Contrast Closing Band */}
                 <section className="section-pad">
                     <div className="max-w-6xl mx-auto px-5 sm:px-6">
@@ -542,9 +587,18 @@ export default function Home() {
                                 </p>
                             </div>
                             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+                                <a
+                                    href={WHATSAPP_LINK}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn-whatsapp inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-medium w-full sm:w-auto lg:w-full"
+                                >
+                                    <ChatCircle size={17} weight="fill" aria-hidden="true" />
+                                    <span>WhatsApp for pricing</span>
+                                </a>
                                 <Link
                                     href="/contact"
-                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-sm font-medium bg-[var(--bg)] text-[var(--text)] hover:opacity-90 transition-opacity w-full sm:w-auto lg:w-full"
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-medium bg-[var(--bg)] text-[var(--text)] hover:opacity-90 transition-opacity w-full sm:w-auto lg:w-full"
                                 >
                                     <span>Start a project</span>
                                     <ArrowRight size={15} weight="regular" aria-hidden="true" />

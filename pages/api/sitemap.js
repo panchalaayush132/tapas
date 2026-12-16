@@ -1,5 +1,6 @@
 import { projects } from '../../data/portfolio'
 import { posts } from '../../data/blog'
+import { gujaratCities, cityPath } from '../../data/gujarat'
 import { SITE_URL } from '../../lib/seo'
 
 function escapeXml(str = '') {
@@ -21,7 +22,7 @@ function urlEntry({ path, lastmod, changefreq, priority, image }) {
 
 export default function handler(req, res) {
     try {
-        const siteLastMod = '2026-11-30T00:00:00.000Z'
+        const siteLastMod = '2026-12-01T00:00:00.000Z'
 
         const staticPages = [
             {
@@ -40,7 +41,21 @@ export default function handler(req, res) {
             { path: '/contact', lastmod: siteLastMod, changefreq: 'yearly', priority: '0.7' },
             { path: '/privacy', lastmod: siteLastMod, changefreq: 'yearly', priority: '0.3' },
             { path: '/terms', lastmod: siteLastMod, changefreq: 'yearly', priority: '0.3' },
+            { path: '/website-development-gujarat', lastmod: siteLastMod, changefreq: 'weekly', priority: '0.95' },
         ]
+
+        const cityUrls = gujaratCities.map((c) =>
+            urlEntry({
+                path: cityPath(c.slug),
+                lastmod: siteLastMod,
+                changefreq: 'monthly',
+                priority: c.slug === 'himmatnagar' ? '0.9' : '0.85',
+                image: {
+                    loc: `${SITE_URL}/api/og?title=${encodeURIComponent(`Website Development in ${c.name}`)}&eyebrow=${encodeURIComponent(`Tapas Devlabs · ${c.region}, Gujarat`)}`,
+                    title: `Website Development in ${c.name}, Gujarat — Tapas Devlabs`,
+                },
+            })
+        )
 
         const projectUrls = projects.map((p) =>
             urlEntry({
@@ -48,9 +63,11 @@ export default function handler(req, res) {
                 lastmod: siteLastMod,
                 changefreq: 'monthly',
                 priority: '0.85',
-                image: p.logo
-                    ? { loc: `${SITE_URL}${p.logo}`, title: `${p.title} — ${p.subtitle}` }
-                    : undefined,
+                image: p.coverImage
+                    ? { loc: `${SITE_URL}${p.coverImage}`, title: `${p.title} — ${p.subtitle}` }
+                    : p.logo
+                      ? { loc: `${SITE_URL}${p.logo}`, title: `${p.title} — ${p.subtitle}` }
+                      : undefined,
             })
         )
 
@@ -63,7 +80,7 @@ export default function handler(req, res) {
             })
         )
 
-        const urls = [...staticPages.map(urlEntry), ...projectUrls, ...postUrls]
+        const urls = [...staticPages.map(urlEntry), ...cityUrls, ...projectUrls, ...postUrls]
 
         const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

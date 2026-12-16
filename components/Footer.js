@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { ArrowUpRight } from '@phosphor-icons/react'
+import { ArrowUpRight, ChatCircle, MapPin } from '@phosphor-icons/react'
+import { gujaratCities, cityPath, WHATSAPP_LINK } from '../data/gujarat'
 
 const groups = [
     {
@@ -54,6 +55,24 @@ export default function Footer() {
     return (
         <footer className="w-full border-t border-[var(--border)] bg-[var(--bg)]">
             <div className="max-w-6xl mx-auto px-5 sm:px-6 py-16">
+                {/* Local SEO internal-link cluster */}
+                <nav aria-label="Website development services across Gujarat" className="mb-12 pb-10 border-b border-[var(--border)]">
+                    <h3 className="eyebrow mb-4 flex items-center gap-2">
+                        <MapPin size={14} weight="fill" aria-hidden="true" className="text-[var(--saffron)]" />
+                        Website Development in Gujarat — Cities We Serve
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                        {gujaratCities.map((c) => (
+                            <Link key={c.slug} href={cityPath(c.slug)} className="city-chip !text-xs">
+                                {c.name}
+                            </Link>
+                        ))}
+                        <Link href="/website-development-gujarat" className="city-chip !text-xs !bg-[var(--accent)] !text-[var(--accent-fg)] !border-[var(--accent)]">
+                            All Gujarat Services →
+                        </Link>
+                    </div>
+                </nav>
+
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
                     <div className="md:col-span-5 space-y-5">
                         <Link href="/" className="inline-flex items-center gap-2.5 text-[var(--text)]">
@@ -124,6 +143,17 @@ export default function Footer() {
                                     +91 79903 86496
                                 </a>
                             </li>
+                            <li>
+                                <a
+                                    href={WHATSAPP_LINK}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#128c4a] hover:underline underline-offset-4"
+                                >
+                                    <ChatCircle size={14} weight="fill" aria-hidden="true" /> WhatsApp for a free quote
+                                </a>
+                            </li>
+                            <li className="text-xs">Mon–Sat · 9 AM – 8 PM IST</li>
                             <li className="text-xs pt-1">
                                 Himatnagar, Gujarat{istTime ? ` · ${istTime}` : ''}
                             </li>
@@ -131,7 +161,21 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <div className="mt-14 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
+                {/* Giant statement wordmark */}
+                <div className="relative mt-16 overflow-hidden select-none" aria-hidden="true">
+                    <div className="font-display font-bold leading-[0.85] tracking-[-0.03em] text-center text-[16vw] lg:text-[11rem] text-outline opacity-70">
+                        TAPAS
+                    </div>
+                    <div className="flex items-center justify-center gap-3 -mt-[3vw] lg:-mt-10 relative">
+                        <span className="h-px flex-1 max-w-[180px] bg-[var(--border-strong)]" />
+                        <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.3em] text-muted whitespace-nowrap">
+                            Devlabs · Himatnagar · Gujarat
+                        </span>
+                        <span className="h-px flex-1 max-w-[180px] bg-[var(--border-strong)]" />
+                    </div>
+                </div>
+
+                <div className="mt-12 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
                     <div>© {new Date().getFullYear()} Tapas Devlabs</div>
                     <div className="flex items-center gap-2 font-mono">
                         <span className="inline-block w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />

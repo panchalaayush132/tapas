@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { ArrowRight, CaretDown } from '@phosphor-icons/react'
+import { gujaratCities } from '../data/gujarat'
 
 const moduleNames = {
     gsap: 'Bespoke GSAP choreography',
@@ -70,7 +71,7 @@ export default function ContactForm({ preSelectedTier }) {
                 setState({
                     loading: false,
                     ok: true,
-                    message: 'Received. We will reply within one business day.',
+                    message: 'Received! Dhanyavaad — the founders will reply within one business day (usually much faster on WhatsApp).',
                 })
                 e.target.reset()
                 setBrief('')
@@ -167,6 +168,53 @@ export default function ContactForm({ preSelectedTier }) {
                         aria-hidden="true"
                         className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted"
                     />
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
+                <div>
+                    <label htmlFor="contact-city" className="block eyebrow mb-2">
+                        Your City in Gujarat
+                    </label>
+                    <div className="relative">
+                        <select id="contact-city" name="city" className="field-input appearance-none cursor-pointer pr-10" defaultValue="">
+                            <option value="" disabled>Select city</option>
+                            {gujaratCities.map((c) => (
+                                <option key={c.slug} value={c.name}>{c.name}</option>
+                            ))}
+                            <option value="Other (Outside Gujarat)">Other</option>
+                        </select>
+                        <CaretDown size={15} weight="regular" aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                    </div>
+                </div>
+                <div>
+                    <label htmlFor="contact-budget" className="block eyebrow mb-2">
+                        Budget Range
+                    </label>
+                    <div className="relative">
+                        <select id="contact-budget" name="budget" className="field-input appearance-none cursor-pointer pr-10" defaultValue="">
+                            <option value="" disabled>Select budget</option>
+                            <option>₹7,999 – ₹15,000</option>
+                            <option>₹15,000 – ₹50,000</option>
+                            <option>₹50,000 – ₹1,50,000</option>
+                            <option>₹1,50,000+</option>
+                            <option>Not sure yet</option>
+                        </select>
+                        <CaretDown size={15} weight="regular" aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                    </div>
+                </div>
+                <div>
+                    <label htmlFor="contact-preferred" className="block eyebrow mb-2">
+                        Preferred Reply Via
+                    </label>
+                    <div className="relative">
+                        <select id="contact-preferred" name="preferredContact" className="field-input appearance-none cursor-pointer pr-10" defaultValue="WhatsApp">
+                            <option>WhatsApp</option>
+                            <option>Phone Call</option>
+                            <option>Email</option>
+                        </select>
+                        <CaretDown size={15} weight="regular" aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                    </div>
                 </div>
             </div>
 

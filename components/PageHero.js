@@ -1,14 +1,15 @@
 export default function PageHero({ eyebrow, title, description, children }) {
     return (
-        <section className="pt-32 pb-12 md:pt-40 md:pb-16">
-            <div className="max-w-6xl mx-auto px-5 sm:px-6">
+        <section className="relative pt-32 pb-12 md:pt-44 md:pb-16 overflow-hidden">
+            <div className="arch-grid absolute inset-0 pointer-events-none opacity-50" aria-hidden="true" />
+            <div className="max-w-6xl mx-auto px-5 sm:px-6 relative">
                 <div className="max-w-3xl">
                     {eyebrow && (
                         <div data-hero-fade className="eyebrow mb-4">
                             {eyebrow}
                         </div>
                     )}
-                    <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] text-[var(--text)] overflow-hidden">
+                    <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-[-0.035em] leading-[1.05] text-[var(--text)] overflow-hidden text-balance">
                         <span data-hero-line className="block">
                             {title}
                         </span>

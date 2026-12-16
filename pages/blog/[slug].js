@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useRouter } from 'next/router'
 import { ArrowLeft } from '@phosphor-icons/react'
 
@@ -149,6 +150,20 @@ export default function BlogPost({ post, related }) {
                             <div data-hero-fade className="mt-6 text-xs font-mono text-[var(--text-soft)]">
                                 By {post.author}
                             </div>
+
+                            {post.coverImage && (
+                                <div data-reveal className="mt-8 relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+                                    <Image
+                                        data-parallax-media
+                                        src={post.coverImage}
+                                        alt={post.coverAlt || post.title}
+                                        fill
+                                        priority
+                                        sizes="(max-width: 768px) 100vw, 768px"
+                                        className="object-cover scale-[1.04]"
+                                    />
+                                </div>
+                            )}
 
                             <div data-rule className="hairline mt-10" />
                         </div>

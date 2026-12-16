@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowRight, Check, Code, ShoppingBag, MonitorPlay } from '@phosphor-icons/react'
 
 import Header from '../components/Header'
@@ -19,6 +20,8 @@ const services = [
         tagline: 'Structured software, B2B catalogs, and fast corporate platforms.',
         full: 'We design and engineer single-page and multi-page Next.js web platforms from scratch — emphasizing clean information hierarchy, dependable performance, and straightforward maintainability.',
         Icon: Code,
+        image: '/images/studio-workspace.jpg',
+        imageAlt: 'Minimalist studio desk with aluminum laptop, mechanical keyboard, and linen notebook',
         stack: ['Next.js', 'React', 'Node.js & Express', 'Prisma ORM', 'PostgreSQL', 'Tailwind CSS'],
         deliverables: [
             'Semantic HTML & technical SEO foundation',
@@ -37,6 +40,8 @@ const services = [
         tagline: 'Fast product browsing and friction-free checkout.',
         full: 'Custom storefronts built to load quickly on mobile networks, handle catalog filtering cleanly, and integrate smoothly with Razorpay, Stripe, or headless commerce backends.',
         Icon: ShoppingBag,
+        image: '/images/service-commerce.jpg',
+        imageAlt: 'Minimalist ceramic vessels and brushed anodized aluminum sample blocks on limestone',
         stack: ['Next.js Commerce', 'Headless Shopify', 'Razorpay & Stripe', 'PostgreSQL', 'Vercel'],
         deliverables: [
             'Fast, filterable product catalog',
@@ -55,6 +60,8 @@ const services = [
         tagline: 'Reliable video delivery with gated subscriptions.',
         full: 'Subscription video platforms built around adaptive HLS/DASH playback, token-gated media URLs, user watchlists, and automated cloud transcoding pipelines.',
         Icon: MonitorPlay,
+        image: '/images/service-media.jpg',
+        imageAlt: 'Matte black studio display monitor on a dark architectural slate console',
         stack: ['Mux / Cloudflare Stream', 'AWS MediaConvert', 'Signed JWT Playback', 'Stripe Billing', 'Redis & S3'],
         deliverables: [
             'Adaptive bitrate player (HLS / DASH)',
@@ -98,14 +105,16 @@ export default function Services() {
     return (
         <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
-                title="Services"
+                title="Website Development Services in Gujarat"
                 ogEyebrow="Capabilities · Next.js & Product Engineering"
-                description="Custom web applications, B2B catalogs, headless e-commerce storefronts, and OTT streaming platforms engineered on Next.js."
+                description="Website development services in Gujarat: custom web apps from ₹7,999, B2B portals, headless e-commerce from ₹47,999 and OTT platforms from ₹1,45,999 — built in Himatnagar for Ahmedabad, Surat, Vadodara, Rajkot and all Gujarat."
                 keywords={[
+                    'website development services Gujarat',
                     'custom web application development',
                     'headless e-commerce development India',
                     'OTT streaming platform engineering',
                     'Next.js agency Gujarat',
+                    'web developer Ahmedabad Surat Vadodara',
                 ]}
                 jsonLd={[
                     organizationSchema(),
@@ -196,6 +205,8 @@ export default function Services() {
                                 tagline,
                                 full,
                                 Icon,
+                                image,
+                                imageAlt,
                                 stack,
                                 deliverables,
                                 duration,
@@ -228,11 +239,22 @@ export default function Services() {
                                         <p className="text-sm sm:text-base text-muted leading-relaxed mb-6">
                                             {full}
                                         </p>
-                                        <div className="flex flex-wrap items-center gap-3 eyebrow">
+                                        <div className="flex flex-wrap items-center gap-3 eyebrow mb-6">
                                             <span>{startingPrice}</span>
                                             <span>·</span>
                                             <span>Timeline {duration}</span>
                                         </div>
+                                        {image && (
+                                            <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+                                                <Image
+                                                    src={image}
+                                                    alt={imageAlt || title}
+                                                    fill
+                                                    sizes="(max-width: 1024px) 100vw, 40vw"
+                                                    className="object-cover"
+                                                />
+                                            </div>
+                                        )}
                                     </div>
 
                                     <div className="lg:col-span-7">

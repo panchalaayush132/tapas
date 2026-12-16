@@ -33,10 +33,10 @@ export default function Contact() {
     return (
         <div ref={pageRef} className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
             <SEO
-                title="Contact"
+                title="Contact — Website Developer in Himatnagar, Gujarat"
                 ogEyebrow="Start a Project"
-                description="Contact Tapas Devlabs in Himatnagar, Gujarat. Send a brief and get a direct response within one business day."
-                keywords={['contact Tapas Devlabs', 'hire web developer Himatnagar']}
+                description="Contact Tapas Devlabs in Himatnagar, Gujarat. Get website pricing for Ahmedabad, Surat, Vadodara, Rajkot or anywhere in Gujarat — reply within one business day on WhatsApp, call or email."
+                keywords={['contact Tapas Devlabs', 'hire web developer Himatnagar', 'website developer contact Gujarat', 'best website developer Gujarat contact']}
                 jsonLd={[
                     organizationSchema(),
                     breadcrumbSchema([

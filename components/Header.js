@@ -2,13 +2,15 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { motion, AnimatePresence } from 'framer-motion'
-import { List, X, ArrowUpRight } from '@phosphor-icons/react'
+import { List, X, ArrowUpRight, ChatCircle } from '@phosphor-icons/react'
 import ThemeToggle from './ThemeToggle'
+import { WHATSAPP_LINK } from '../data/gujarat'
 
 const navItems = [
     { href: '/portfolio', label: 'Work' },
     { href: '/services', label: 'Services' },
     { href: '/pricing', label: 'Pricing' },
+    { href: '/website-development-gujarat', label: 'Gujarat' },
     { href: '/blog', label: 'Notes' },
     { href: '/about', label: 'About' },
 ]
@@ -53,7 +55,7 @@ export default function Header() {
                 <div
                     className={`flex items-center justify-between transition-all duration-300 ease-out ${
                         scrolled && !open
-                            ? 'h-14 px-4 sm:px-5 rounded-full bg-[var(--bg)]/88 backdrop-blur-xl border border-[var(--border-strong)] shadow-[0_8px_30px_-12px_rgba(17,17,19,0.16)]'
+                            ? 'h-14 px-4 sm:px-5 rounded-full bg-[var(--bg)]/90 backdrop-blur-xl border border-[var(--border)] shadow-sm'
                             : open
                               ? 'h-16 px-0 bg-[var(--bg)] border-b border-[var(--border)]'
                               : 'h-16 px-0 bg-transparent border-b border-transparent'
@@ -111,10 +113,19 @@ export default function Header() {
                             <span>⌘K</span>
                         </button>
                         <ThemeToggle />
+                        <a
+                            href={WHATSAPP_LINK}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="WhatsApp Tapas Devlabs for website pricing in Gujarat"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#128c4a] text-white text-xs font-semibold hover:bg-[#0e7a3f] active:scale-[0.97] transition shadow-sm"
+                        >
+                            <ChatCircle size={15} weight="fill" aria-hidden="true" /> WhatsApp
+                        </a>
                         <Link
                             href="/contact"
                             className={`btn-primary px-4 py-2 text-xs font-medium tracking-tight ${
-                                scrolled && !open ? 'rounded-full' : 'rounded-md'
+                                scrolled && !open ? 'rounded-full' : 'rounded-full'
                             }`}
                         >
                             <span>Start a project</span>
@@ -164,13 +175,23 @@ export default function Header() {
                                 </Link>
                             ))}
                         </div>
-                        <Link
-                            href="/contact"
-                            className="btn-primary mt-5 w-full py-3 rounded-md text-sm"
-                        >
-                            <span>Start a project</span>
-                            <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
-                        </Link>
+                        <div className="mt-5 grid grid-cols-2 gap-2.5">
+                            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn-whatsapp inline-flex items-center justify-center gap-1.5 py-3 rounded-full text-sm font-medium">
+                                <ChatCircle size={16} weight="fill" aria-hidden="true" /> WhatsApp
+                            </a>
+                            <Link href="/contact" className="btn-primary py-3 rounded-full text-sm">
+                                <span>Start a project</span>
+                                <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
+                            </Link>
+                        </div>
+                        <p className="mt-4 eyebrow !text-[10px]">Popular · Ahmedabad · Surat · Vadodara · Rajkot · Morbi</p>
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                            {['ahmedabad', 'surat', 'vadodara', 'rajkot', 'morbi'].map((c) => (
+                                <Link key={c} href={`/website-development-in-${c}`} className="city-chip !py-1.5 !px-3 !text-xs capitalize">
+                                    {c === 'morbi' ? 'Morbi' : c}
+                                </Link>
+                            ))}
+                        </div>
                     </motion.nav>
                 )}
             </AnimatePresence>

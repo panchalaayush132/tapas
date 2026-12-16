@@ -4,49 +4,59 @@
 
 @layer base {
     :root {
-        --bg: #f8f8f6;
+        --bg: #faf8f4;
         --bg-2: #ffffff;
-        --surface: #f1f1ed;
-        --border: #e3e3dd;
-        --border-strong: #c9c9c1;
-        --text: #111113;
-        --text-soft: #38383f;
-        --muted: #5c5c66;
-        --accent: #111113;
-        --accent-fg: #f8f8f6;
+        --surface: #f3efe7;
+        --border: #e6dfd2;
+        --border-strong: #cbbfa8;
+        --text: #14120e;
+        --text-soft: #3d3a33;
+        --muted: #6b6659;
+        --accent: #14120e;
+        --accent-fg: #faf8f4;
         --signal: #0d5bd9;
-        --spotlight-bg: rgba(17, 17, 19, 0.035);
-        --spotlight-border: rgba(17, 17, 19, 0.22);
-        --shadow-subtle: 0 1px 2px rgba(17, 17, 19, 0.04);
-        --shadow-lift: 0 12px 32px -12px rgba(17, 17, 19, 0.10);
+        --saffron: #e85d04;
+        --amber: #f59e0b;
+        --grad: linear-gradient(92deg, #0d5bd9 0%, #6d28d9 45%, #e85d04 100%);
+        --spotlight-bg: rgba(232, 93, 4, 0.07);
+        --spotlight-border: rgba(20, 18, 14, 0.22);
+        --shadow-subtle: 0 1px 2px rgba(20, 18, 14, 0.05), 0 10px 30px -18px rgba(20, 18, 14, 0.14);
+        --shadow-lift: 0 18px 44px -16px rgba(20, 18, 14, 0.18);
+        --shadow-glow: 0 12px 40px -10px rgba(232, 93, 4, 0.35);
     }
 
     .dark {
-        --bg: #0a0a0b;
-        --bg-2: #111113;
-        --surface: #17171a;
-        --border: #232328;
-        --border-strong: #36363e;
-        --text: #f4f4f2;
-        --text-soft: #c7c7cf;
-        --muted: #91919c;
-        --accent: #f4f4f2;
-        --accent-fg: #0a0a0b;
+        --bg: #0a0a0a;
+        --bg-2: #111111;
+        --surface: #171717;
+        --border: #262626;
+        --border-strong: #3a3a3a;
+        --text: #f5f5f3;
+        --text-soft: #c9c9c5;
+        --muted: #8f8f89;
+        --accent: #f5f5f3;
+        --accent-fg: #0a0a0a;
         --signal: #5b9bff;
-        --spotlight-bg: rgba(244, 244, 242, 0.04);
-        --spotlight-border: rgba(244, 244, 242, 0.22);
-        --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
-        --shadow-lift: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+        --saffron: #fb923c;
+        --amber: #fbbf24;
+        --spotlight-bg: rgba(245, 245, 243, 0.04);
+        --spotlight-border: rgba(245, 245, 243, 0.18);
+        --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -18px rgba(0, 0, 0, 0.5);
+        --shadow-lift: 0 20px 44px -20px rgba(0, 0, 0, 0.65);
     }
 
     html {
         scroll-behavior: smooth;
+        overscroll-behavior: none;
         background-color: var(--bg);
         color: var(--text);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
     }
+
+    /* Anchored sections never hide under the fixed header */
+    [id] { scroll-margin-top: 96px; }
 
     body {
         background-color: var(--bg);
@@ -59,6 +69,15 @@
         background: var(--text);
         color: var(--bg);
     }
+
+    ::-webkit-scrollbar { width: 10px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+        background: var(--border-strong);
+        border-radius: 99px;
+        border: 2px solid var(--bg);
+    }
+    html { scrollbar-width: thin; scrollbar-color: var(--border-strong) var(--bg); -webkit-tap-highlight-color: transparent; }
 
     :focus-visible {
         outline: 2px solid var(--signal);
@@ -132,7 +151,37 @@
         border: 1px solid var(--border);
     }
 
-    /* Subtle architectural coordinate grid */
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: var(--accent);
+        color: var(--accent-fg);
+        font-weight: 500;
+        border: 1px solid var(--accent);
+        border-radius: 999px !important;
+        transition: opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .text-gradient {
+        background: var(--grad);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .watermark {
+        position: absolute; pointer-events: none; user-select: none;
+        font-family: var(--font-display); font-weight: 800; line-height: 0.85;
+        letter-spacing: -0.02em; white-space: nowrap; color: transparent;
+        -webkit-text-stroke: 1px var(--border-strong); opacity: 0.18;
+    }
+    /* OTT equalizer bars */
+    @keyframes eq-bounce { 0%,100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+    .eq-bar { transform-origin: bottom; animation: eq-bounce 0.9s ease-in-out infinite; }
+    .eq-paused .eq-bar { animation-play-state: paused; transform: scaleY(0.35); }
+    .aurora-blob { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; will-change: transform; }
+    @keyframes aurora-drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.15); } }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .animate-floaty { animation: floaty 5s ease-in-out infinite; }
     .arch-grid {
         background-image:
             linear-gradient(to right, var(--border) 1px, transparent 1px),
@@ -141,21 +190,26 @@
         -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
         mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
     }
+    .btn-whatsapp {
+        background: #128c4a !important;
+        border-color: #128c4a !important;
+        color: #fff !important;
+    }
 
-    .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        background-color: var(--accent);
-        color: var(--accent-fg);
-        font-weight: 500;
-        border: 1px solid var(--accent);
-        transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    .glass-bar {
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: blur(18px) saturate(1.4);
+        -webkit-backdrop-filter: blur(18px) saturate(1.4);
     }
-    .btn-primary:hover {
-        opacity: 0.88;
+    .city-chip {
+        display:inline-flex; align-items:center; gap:.4rem;
+        padding:.55rem .9rem; border-radius:999px;
+        border:1px solid var(--border); background:var(--bg-2);
+        font-size:.82rem; font-weight:500; color:var(--text-soft);
+        transition: all .25s cubic-bezier(.22,1,.36,1);
     }
+    .city-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
     .btn-primary:active {
         transform: scale(0.985);
     }
@@ -169,6 +223,7 @@
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
+        border-radius: 999px !important;
         background-color: transparent;
         color: var(--text);
         font-weight: 500;
@@ -377,3 +432,24 @@
     margin: 1.75rem 0;
     color: var(--text);
 }
+
+/* Space for the mobile sticky lead bar so footer CTAs are never hidden */
+@media (max-width: 767px) {
+    body { padding-bottom: 74px; }
+}
+
+/* ===== Premium micro-interactions ===== */
+.btn-primary svg, .btn-secondary svg, .btn-whatsapp svg { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.btn-primary:hover svg, .btn-secondary:hover svg, .btn-whatsapp:hover svg { transform: translateX(3px); }
+.btn-primary:hover svg.lucide-arrow-up-right, .btn-secondary:hover svg.lucide-arrow-up-right { transform: translate(2px, -2px); }
+
+.text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--border-strong);
+    -webkit-user-select: none; user-select: none;
+}
+/* Lenis recommended styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }

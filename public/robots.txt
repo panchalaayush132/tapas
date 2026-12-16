@@ -1,7 +1,18 @@
 User-agent: *
 Allow: /
-Allow: /api/sitemap
-Allow: /api/og
 Disallow: /api/contact
+Disallow: /api/og
+Disallow: /areas/
+
+# AI/search crawlers welcome — content is original and helpful
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://tapasdevlabs.com/sitemap.xml
+Host: https://tapasdevlabs.com

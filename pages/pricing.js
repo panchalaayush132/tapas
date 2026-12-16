@@ -118,11 +118,14 @@ export default function Pricing() {
     return (
         <div ref={pageRef} className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
             <SEO
-                title="Pricing"
+                title="Website Pricing in Gujarat — from ₹7,999"
                 ogEyebrow="Transparent Starting Packages"
-                description="Transparent starting packages: Informative from ₹7,999, Dynamic from ₹12,999, E-commerce from ₹47,999, and OTT platforms from ₹1,45,999."
+                description="Website cost in Gujarat, published upfront: business website from ₹7,999, corporate portal ₹12,999, e-commerce ₹47,999, OTT platform ₹1,45,999. Tapas Devlabs, Himatnagar — serving all Gujarat with transparent quotes."
                 keywords={[
                     'website development pricing India',
+                    'website cost in Gujarat',
+                    'website price Ahmedabad',
+                    'website development charges Surat Gujarat',
                     'Next.js website cost Gujarat',
                     'e-commerce website price India',
                     'OTT platform development cost',

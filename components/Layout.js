@@ -9,6 +9,7 @@ import ScrollProgress from './ScrollProgress'
 import PageTransition from './PageTransition'
 import BackToTop from './BackToTop'
 import CommandPalette from './CommandPalette'
+import StickyLeadBar from './StickyLeadBar'
 
 export default function Layout({ children }) {
     const router = useRouter()
@@ -27,10 +28,28 @@ export default function Layout({ children }) {
         gsap.registerPlugin(ScrollTrigger)
 
         const lenis = new Lenis({
-            duration: 1.05,
+            duration: 1.1,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             smoothWheel: true,
+            wheelMultiplier: 1,
+            // Native touch momentum on mobile — syncTouch causes jitter on phones
+            syncTouch: false,
         })
+        if (typeof window !== 'undefined') window.__lenis = lenis
+
+        // Buttery anchor scrolling with fixed-header offset (88px)
+        const onAnchor = (e) => {
+            const a = e.target.closest && e.target.closest('a[href^="#"]')
+            if (!a) return
+            const id = a.getAttribute('href')
+            if (!id || id === '#') return
+            const target = document.querySelector(id)
+            if (!target) return
+            e.preventDefault()
+            lenis.scrollTo(target, { offset: -88, duration: 1.4 })
+            history.pushState(null, '', id)
+        }
+        document.addEventListener('click', onAnchor)
 
         lenis.on('scroll', ScrollTrigger.update)
 
@@ -49,9 +68,11 @@ export default function Layout({ children }) {
         router.events.on('routeChangeComplete', onRouteDone)
 
         return () => {
+            document.removeEventListener('click', onAnchor)
             router.events.off('routeChangeComplete', onRouteDone)
             gsap.ticker.remove(tick)
             lenis.destroy()
+            if (typeof window !== 'undefined') delete window.__lenis
         }
     }, [router.events])
 
@@ -86,6 +107,7 @@ export default function Layout({ children }) {
                 <ScrollProgress />
                 <PageTransition>{children}</PageTransition>
                 <BackToTop />
+                <StickyLeadBar />
                 <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
             </MotionConfig>
         </ThemeProvider>

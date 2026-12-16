@@ -35,6 +35,9 @@ async function sendEmail(lead) {
     <li><strong>Email:</strong> ${lead.email}</li>
     <li><strong>Phone:</strong> ${lead.phone}</li>
     <li><strong>Tier:</strong> ${lead.tier}</li>
+    <li><strong>City:</strong> ${lead.city || '—'} (Gujarat)</li>
+    <li><strong>Budget:</strong> ${lead.budget || '—'}</li>
+    <li><strong>Preferred contact:</strong> ${lead.preferredContact || '—'}</li>
     <li><strong>Message:</strong> ${lead.message}</li>
   </ul>`
     const sender = process.env.SMTP_USER || admin
@@ -52,6 +55,9 @@ export default async function handler(req, res) {
             phone: String(body.phone || '').slice(0, 50),
             company: String(body.company || '').slice(0, 200),
             tier: String(body.tier || ''),
+            city: String(body.city || '').slice(0, 100),
+            budget: String(body.budget || '').slice(0, 100),
+            preferredContact: String(body.preferredContact || '').slice(0, 50),
             message: String(body.message || '').slice(0, 2000)
         }
         // try save locally (will fail silently on read-only serverless filesystems like Vercel)
@@ -73,7 +79,7 @@ export default async function handler(req, res) {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        content: `🔔 **New Lead Received on Tapas Devlabs!**\n\n👤 **Name:** ${lead.name}\n✉️ **Email:** ${lead.email}\n📞 **Phone:** ${lead.phone || 'N/A'}\n🏢 **Company:** ${lead.company || 'N/A'}\n🏷️ **Tier:** ${lead.tier}\n💬 **Message:** ${lead.message}`
+                        content: `🔔 **New Gujarat Lead — Tapas Devlabs!**\n\n👤 **Name:** ${lead.name}\n✉️ **Email:** ${lead.email}\n📞 **Phone:** ${lead.phone || 'N/A'}\n🏢 **Company:** ${lead.company || 'N/A'}\n📍 **City:** ${lead.city || 'N/A'}\n💰 **Budget:** ${lead.budget || 'N/A'}\n💬 **Preferred:** ${lead.preferredContact || 'N/A'}\n🏷️ **Tier:** ${lead.tier}\n📝 **Message:** ${lead.message}`
                     })
                 })
             } catch (e) { /* non-fatal */ }
