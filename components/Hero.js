@@ -16,9 +16,9 @@ export default function Hero() {
         <section className="relative pt-32 pb-14 md:pt-44 md:pb-20 overflow-hidden">
             {/* Warm aurora + faint architectural grid */}
             <div className="arch-grid absolute inset-0 pointer-events-none opacity-60" aria-hidden="true" />
-            <div className="aurora-blob w-[520px] h-[520px] bg-[rgba(232,93,4,0.09)] -top-56 -left-40" style={{ animation: 'aurora-drift 16s ease-in-out infinite' }} aria-hidden="true" />
-            <div className="aurora-blob w-[460px] h-[460px] bg-[rgba(13,91,217,0.07)] top-24 -right-32" style={{ animation: 'aurora-drift 20s ease-in-out infinite reverse' }} aria-hidden="true" />
-            <div className="aurora-blob w-[300px] h-[300px] bg-[rgba(232,93,4,0.06)] bottom-0 left-1/3" aria-hidden="true" />
+            <div className="aurora-blob w-[520px] h-[520px] bg-[rgba(17,17,19,0.05)] -top-56 -left-40" style={{ animation: 'aurora-drift 16s ease-in-out infinite' }} aria-hidden="true" />
+            <div className="aurora-blob w-[460px] h-[460px] bg-[rgba(17,17,19,0.04)] top-24 -right-32" style={{ animation: 'aurora-drift 20s ease-in-out infinite reverse' }} aria-hidden="true" />
+            <div className="aurora-blob w-[300px] h-[300px] bg-[rgba(17,17,19,0.03)] bottom-0 left-1/3" aria-hidden="true" />
             <span data-parallax="0.5" aria-hidden="true" className="watermark text-[24vw] lg:text-[16rem] -bottom-6 right-0 text-right hidden md:block">
                 GUJARAT
             </span>
@@ -35,7 +35,7 @@ export default function Hero() {
                             data-split-headline
                             className="font-display text-[2.6rem] sm:text-6xl xl:text-[4.35rem] font-semibold tracking-[-0.04em] leading-[1.0] text-[var(--text)]"
                         >
-                            Websites that win Gujarat customers. <span className="text-gradient">Fast, local &amp; honest.</span>
+                            Websites that win Gujarat customers. <span className="text-muted">Fast, local &amp; honest.</span>
                         </h1>
 
                         <p data-hero-fade className="mt-6 text-base sm:text-lg text-[var(--text-soft)] max-w-xl leading-relaxed">
@@ -71,7 +71,7 @@ export default function Hero() {
                         <div data-hero-fade className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
                             {['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Morbi'].map((c) => (
                                 <Link key={c} href={cityPath(c.toLowerCase())} className="inline-flex items-center gap-1 hover:text-[var(--text)] transition-colors">
-                                    <MapPin size={12} weight="fill" aria-hidden="true" className="text-[var(--saffron)]" />
+                                    <MapPin size={12} weight="fill" aria-hidden="true" className="text-muted" />
                                     {c}
                                 </Link>
                             ))}

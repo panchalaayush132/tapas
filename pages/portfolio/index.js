@@ -66,7 +66,7 @@ export default function PortfolioIndex() {
                                 <SpotlightCard className="rounded-2xl">
                                     <div className="grid grid-cols-1 lg:grid-cols-12">
                                         <div className="lg:col-span-5 relative bg-[#111113] border-b lg:border-b-0 lg:border-r border-[var(--border)] p-8 sm:p-12 flex flex-col justify-between min-h-[300px] overflow-hidden">
-                                            <div className="absolute inset-0 opacity-[0.16] pointer-events-none" style={{ background: 'repeating-linear-gradient(168deg, transparent 0 26px, rgba(255,255,255,0.55) 26px 27px, transparent 27px 44px, rgba(232,93,4,0.5) 44px 45px)' }} aria-hidden="true" />
+                                            <div className="absolute inset-0 opacity-[0.16] pointer-events-none" style={{ background: 'repeating-linear-gradient(168deg, transparent 0 26px, rgba(255,255,255,0.55) 26px 27px, transparent 27px 44px, rgba(255,255,255,0.35) 44px 45px)' }} aria-hidden="true" />
                                             <span className="absolute -bottom-5 -right-2 font-display text-[7rem] font-bold leading-none text-transparent pointer-events-none select-none" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.14)' }} aria-hidden="true">01</span>
                                             <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#91919c]">
                                                 <span>CASE 01</span>

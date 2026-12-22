@@ -58,7 +58,7 @@ export default function Footer() {
                 {/* Local SEO internal-link cluster */}
                 <nav aria-label="Website development services across Gujarat" className="mb-12 pb-10 border-b border-[var(--border)]">
                     <h3 className="eyebrow mb-4 flex items-center gap-2">
-                        <MapPin size={14} weight="fill" aria-hidden="true" className="text-[var(--saffron)]" />
+                        <MapPin size={14} weight="fill" aria-hidden="true" className="text-muted" />
                         Website Development in Gujarat — Cities We Serve
                     </h3>
                     <div className="flex flex-wrap gap-2">

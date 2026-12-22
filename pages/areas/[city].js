@@ -121,12 +121,12 @@ export default function CityPage({ city }) {
                             ]}
                         />
                         <div data-hero-fade className="eyebrow mb-4 inline-flex items-center gap-2">
-                            <MapPin size={14} weight="fill" aria-hidden="true" className="text-[var(--saffron)]" />
+                            <MapPin size={14} weight="fill" aria-hidden="true" className="text-muted" />
                             {city.region} · Serving {city.name} remotely &amp; in person
                         </div>
                         <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-[-0.035em] leading-[1.04] text-[var(--text)] max-w-3xl overflow-hidden">
                             <span data-hero-line className="block">
-                                Website Development in <span className="text-[var(--saffron)]">{city.name}</span>
+                                Website Development in <span className="text-muted">{city.name}</span>
                             </span>
                         </h1>
                         <p data-hero-fade className="mt-6 text-base sm:text-lg text-[var(--text-soft)] leading-relaxed max-w-2xl">
@@ -169,7 +169,7 @@ export default function CityPage({ city }) {
                             <div className="flex flex-wrap gap-2.5">
                                 {city.localities.map((loc) => (
                                     <span key={loc} className="city-chip cursor-default">
-                                        <MapPin size={13} weight="fill" aria-hidden="true" className="text-[var(--saffron)]" /> {loc}, {city.name}
+                                        <MapPin size={13} weight="fill" aria-hidden="true" className="text-muted" /> {loc}, {city.name}
                                     </span>
                                 ))}
                             </div>
@@ -242,7 +242,7 @@ export default function CityPage({ city }) {
                         <div data-reveal className="flex flex-wrap gap-2.5">
                             {otherCities.map((c) => (
                                 <Link key={c.slug} href={cityPath(c.slug)} className="city-chip">
-                                    <MapPin size={13} weight="fill" aria-hidden="true" className="text-[var(--saffron)]" />
+                                    <MapPin size={13} weight="fill" aria-hidden="true" className="text-muted" />
                                     Website Development in {c.name}
                                 </Link>
                             ))}

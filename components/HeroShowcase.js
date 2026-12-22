@@ -35,8 +35,8 @@ const mineralGrades = [
 ]
 
 const storeItems = [
-    { name: 'Minimalist Ceramic Vessel', price: 2400, grad: 'linear-gradient(135deg,#e8c39e,#b4656f)', kind: 'vessel' },
-    { name: 'Architectural Desk Lamp', price: 6800, grad: 'linear-gradient(135deg,#2b2b33,#57534e)', kind: 'lamp' },
+    { name: 'Minimalist Ceramic Vessel', price: 2400, grad: 'linear-gradient(135deg,#d6d3d1,#a8a29e)', kind: 'vessel' },
+    { name: 'Architectural Desk Lamp', price: 6800, grad: 'linear-gradient(135deg,#292524,#57534e)', kind: 'lamp' },
 ]
 
 const streamChapters = [

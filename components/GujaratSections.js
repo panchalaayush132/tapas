@@ -16,7 +16,7 @@ export function CityCluster() {
                 <div data-reveal className="flex flex-wrap gap-2.5">
                     {gujaratCities.map((c) => (
                         <Link key={c.slug} href={cityPath(c.slug)} className="city-chip" data-reveal-item>
-                            <MapPin size={14} weight="fill" aria-hidden="true" className="text-[var(--saffron)]" />
+                            <MapPin size={14} weight="fill" aria-hidden="true" className="text-muted" />
                             {c.name}
                             <span className="font-mono text-[10px] text-muted">₹7,999+</span>
                         </Link>
